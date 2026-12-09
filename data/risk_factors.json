@@ -1,0 +1,207 @@
+[
+  {
+    "id": "older-age",
+    "name": "Older Age (65+)",
+    "definition": "Adults aged 65 or older generally have a higher risk of more severe infection and complications."
+  },
+  {
+    "id": "young-age",
+    "name": "Young Age (Children)",
+    "definition": "Young children, especially those under 5, are more likely to develop certain infections and dehydration."
+  },
+  {
+    "id": "smoking",
+    "name": "Smoking",
+    "definition": "Current tobacco smoking damages the airways and increases the risk of respiratory infections."
+  },
+  {
+    "id": "secondhand-smoke",
+    "name": "Second-hand Smoke Exposure",
+    "definition": "Breathing tobacco smoke from other people's smoking."
+  },
+  {
+    "id": "asthma-history",
+    "name": "History of Asthma",
+    "definition": "A previous diagnosis of asthma or a history of recurrent wheezing."
+  },
+  {
+    "id": "chronic-lung-disease",
+    "name": "Chronic Lung Disease",
+    "definition": "Long-term lung conditions such as COPD or chronic bronchitis."
+  },
+  {
+    "id": "diabetes-history",
+    "name": "Diabetes",
+    "definition": "A diagnosis of diabetes, which can increase susceptibility to some infections."
+  },
+  {
+    "id": "weakened-immune-system",
+    "name": "Weakened Immune System",
+    "definition": "A condition or treatment that reduces the body's ability to fight infection."
+  },
+  {
+    "id": "obesity",
+    "name": "Obesity",
+    "definition": "A body mass index in the obese range, which is associated with several chronic conditions."
+  },
+  {
+    "id": "pregnancy",
+    "name": "Pregnancy",
+    "definition": "Being pregnant, which changes the body's physiology and can increase the risk of some conditions."
+  },
+  {
+    "id": "close-contact-infected",
+    "name": "Close Contact with an Infected Person",
+    "definition": "Living with or having close contact with someone who has a respiratory or gastrointestinal infection."
+  },
+  {
+    "id": "crowded-places",
+    "name": "Crowded Indoor Settings",
+    "definition": "Spending time in crowded places where respiratory infections spread more easily."
+  },
+  {
+    "id": "mosquito-exposure",
+    "name": "Mosquito Exposure",
+    "definition": "Being bitten by mosquitoes, particularly in areas where mosquito-borne diseases occur."
+  },
+  {
+    "id": "travel-to-endemic-area",
+    "name": "Travel to a Tropical or Endemic Area",
+    "definition": "Recent travel to regions where malaria or dengue are common."
+  },
+  {
+    "id": "poor-sanitation",
+    "name": "Poor Sanitation",
+    "definition": "Limited access to clean toilets and safe water, which increases the spread of gut infections."
+  },
+  {
+    "id": "contaminated-food-water",
+    "name": "Contaminated Food or Water",
+    "definition": "Eating or drinking food and water that may be contaminated with bacteria, viruses or parasites."
+  },
+  {
+    "id": "family-history-diabetes",
+    "name": "Family History of Diabetes",
+    "definition": "A parent or sibling with diabetes."
+  },
+  {
+    "id": "family-history-hypertension",
+    "name": "Family History of High Blood Pressure",
+    "definition": "A parent or sibling with high blood pressure."
+  },
+  {
+    "id": "family-history-asthma",
+    "name": "Family History of Asthma or Allergy",
+    "definition": "A close family member with asthma, eczema or an allergy."
+  },
+  {
+    "id": "family-history-migraine",
+    "name": "Family History of Migraine",
+    "definition": "A close family member who has migraine."
+  },
+  {
+    "id": "allergic-history",
+    "name": "Personal History of Allergy",
+    "definition": "A history of eczema, food allergy, hay fever or another allergic condition."
+  },
+  {
+    "id": "pollen-exposure",
+    "name": "Pollen Exposure",
+    "definition": "Seasonal exposure to tree, grass or weed pollen."
+  },
+  {
+    "id": "dust-or-pet-exposure",
+    "name": "Dust or Pet Exposure",
+    "definition": "Regular exposure to house dust mites, moulds or animal dander."
+  },
+  {
+    "id": "occupational-exposure",
+    "name": "Occupational Exposure",
+    "definition": "Workplace exposure to dust, fumes, vapours or irritant chemicals."
+  },
+  {
+    "id": "high-salt-diet",
+    "name": "High-Salt Diet",
+    "definition": "A diet with a high salt content, which can raise blood pressure."
+  },
+  {
+    "id": "physical-inactivity",
+    "name": "Physical Inactivity",
+    "definition": "A low level of regular physical activity."
+  },
+  {
+    "id": "heavy-menstrual-bleeding",
+    "name": "Heavy Menstrual Bleeding",
+    "definition": "Menstrual periods with unusually heavy blood loss."
+  },
+  {
+    "id": "iron-poor-diet",
+    "name": "Low-Iron Diet",
+    "definition": "A diet that does not provide enough iron-rich foods."
+  },
+  {
+    "id": "blood-loss",
+    "name": "Chronic Blood Loss",
+    "definition": "Ongoing blood loss, for example from the gut, which can lead to anemia."
+  },
+  {
+    "id": "alcohol-use",
+    "name": "Alcohol Use",
+    "definition": "Regular or heavy alcohol consumption."
+  },
+  {
+    "id": "stress",
+    "name": "Stress",
+    "definition": "Ongoing emotional or physical stress."
+  },
+  {
+    "id": "irregular-sleep",
+    "name": "Irregular Sleep",
+    "definition": "Changing sleep patterns, too little sleep, or disturbed sleep."
+  },
+  {
+    "id": "skipped-meals",
+    "name": "Skipped Meals",
+    "definition": "Going without food for long periods or missing meals regularly."
+  },
+  {
+    "id": "hormonal-changes",
+    "name": "Hormonal Changes",
+    "definition": "Hormonal fluctuations such as those around menstrual periods."
+  },
+  {
+    "id": "hot-weather",
+    "name": "Hot Weather",
+    "definition": "Hot environments that increase fluid loss through sweating."
+  },
+  {
+    "id": "intense-exercise",
+    "name": "Intense Exercise",
+    "definition": "Strenuous physical activity that increases fluid loss."
+  },
+  {
+    "id": "vomiting-or-diarrhea",
+    "name": "Vomiting or Diarrhea",
+    "definition": "Recent vomiting or diarrhea, which can cause fluid loss."
+  },
+  {
+    "id": "urinary-catheter",
+    "name": "Urinary Catheter",
+    "definition": "Use of a tube to drain urine, which increases the risk of urinary infection."
+  },
+  {
+    "id": "hiatal-hernia",
+    "name": "Hiatal Hernia",
+    "definition": "Part of the stomach moving up through the diaphragm, which can worsen reflux."
+  },
+  {
+    "id": "large-fatty-meals",
+    "name": "Large or Fatty Meals",
+    "definition": "Eating large meals or meals high in fat, which can worsen reflux."
+  },
+  {
+    "id": "close-contact-sick-children",
+    "name": "Close Contact with Sick Children",
+    "definition": "Frequent contact with children who have respiratory or throat infections."
+  }
+]

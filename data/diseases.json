@@ -1,0 +1,222 @@
+[
+  {
+    "id": "common-cold",
+    "name": "Common Cold",
+    "definition": "A mild viral infection of the nose and throat, usually caused by rhinoviruses and lasting about one to two weeks.",
+    "symptoms": ["runny-nose", "nasal-congestion", "sneezing", "sore-throat", "cough", "headache", "fatigue", "fever", "muscle-pain"],
+    "risk_factors": ["close-contact-infected", "young-age", "weakened-immune-system"],
+    "consultations": ["general-practitioner"],
+    "sources": ["src-nhs-common-cold"],
+    "note": "Symptoms usually build over a few days and improve on their own. Antibiotics do not treat colds because they are caused by viruses.",
+    "when_to_seek_care": "Seek advice if symptoms last more than three weeks, suddenly get worse, or if there is difficulty breathing or a very high temperature."
+  },
+  {
+    "id": "influenza",
+    "name": "Influenza (Flu)",
+    "definition": "A viral infection of the respiratory tract caused by influenza viruses, typically with a sudden onset of fever and body aches.",
+    "symptoms": ["fever", "chills", "cough", "sore-throat", "runny-nose", "headache", "fatigue", "body-aches", "loss-of-appetite"],
+    "risk_factors": ["close-contact-infected", "crowded-places", "older-age", "pregnancy", "chronic-lung-disease", "weakened-immune-system"],
+    "consultations": ["general-practitioner"],
+    "sources": ["src-nhs-flu", "src-medlineplus-flu"],
+    "note": "Flu often starts suddenly, unlike a cold which usually comes on gradually. Some people are offered seasonal vaccination.",
+    "when_to_seek_care": "Seek urgent help for severe breathlessness, chest pain, confusion, or if a person is not drinking or passing urine."
+  },
+  {
+    "id": "covid-19",
+    "name": "COVID-19",
+    "definition": "An infectious respiratory illness caused by the SARS-CoV-2 virus, ranging from mild cold-like symptoms to severe breathing difficulty.",
+    "symptoms": ["fever", "cough", "sore-throat", "runny-nose", "nasal-congestion", "shortness-of-breath", "fatigue", "body-aches", "headache", "loss-of-appetite", "nausea", "vomiting", "diarrhea", "chills", "loss-of-smell-taste"],
+    "risk_factors": ["close-contact-infected", "crowded-places", "older-age", "chronic-lung-disease", "diabetes-history", "obesity", "weakened-immune-system", "pregnancy"],
+    "consultations": ["general-practitioner", "infectious-disease-specialist"],
+    "sources": ["src-nhs-covid", "src-medlineplus-covid"],
+    "note": "Loss of smell or taste was a characteristic symptom of some variants. Symptoms overlap heavily with flu and other respiratory infections, so testing may be needed to tell them apart.",
+    "when_to_seek_care": "Seek emergency help for severe difficulty breathing, bluish lips or face, confusion, or chest pain."
+  },
+  {
+    "id": "pneumonia",
+    "name": "Pneumonia",
+    "definition": "An infection of the lung tissue that causes the air sacs to fill with fluid, leading to cough, fever and difficulty breathing.",
+    "symptoms": ["fever", "productive-cough", "shortness-of-breath", "chest-pain", "chills", "fatigue", "rapid-breathing", "confusion", "sweating", "loss-of-appetite", "bluish-lips"],
+    "risk_factors": ["older-age", "young-age", "smoking", "chronic-lung-disease", "weakened-immune-system", "diabetes-history"],
+    "consultations": ["general-practitioner", "pulmonologist"],
+    "sources": ["src-medlineplus-pneumonia"],
+    "note": "Pneumonia can range from mild to life-threatening and is usually confirmed with a clinical examination and sometimes a chest X-ray.",
+    "when_to_seek_care": "Seek urgent medical care for fast or difficult breathing, chest pain, confusion, or bluish lips."
+  },
+  {
+    "id": "asthma",
+    "name": "Asthma",
+    "definition": "A long-term condition in which the airways narrow and become inflamed, causing wheezing, cough and shortness of breath.",
+    "symptoms": ["wheezing", "shortness-of-breath", "chest-tightness", "cough"],
+    "risk_factors": ["asthma-history", "allergic-history", "family-history-asthma", "smoking", "secondhand-smoke", "occupational-exposure"],
+    "consultations": ["general-practitioner", "pulmonologist"],
+    "sources": ["src-nhs-asthma"],
+    "note": "Asthma symptoms often vary over time and are triggered by allergens, exercise, cold air or smoke. It is diagnosed with a clinical assessment and breathing tests.",
+    "when_to_seek_care": "Seek emergency help if breathing becomes very difficult, the person cannot speak in full sentences, or reliever inhaler treatment is not helping."
+  },
+  {
+    "id": "migraine",
+    "name": "Migraine",
+    "definition": "A neurological condition causing recurrent headaches, often on one side, sometimes with nausea and sensitivity to light.",
+    "symptoms": ["headache", "light-sensitivity", "nausea", "vomiting", "visual-disturbance", "dizziness", "blurred-vision"],
+    "risk_factors": ["family-history-migraine", "stress", "irregular-sleep", "skipped-meals", "alcohol-use", "hormonal-changes"],
+    "consultations": ["general-practitioner", "neurologist"],
+    "sources": ["src-nhs-migraine"],
+    "note": "Migraine is a specific headache disorder, not just a bad headache. Diagnosis is based on the pattern of attacks and symptoms.",
+    "when_to_seek_care": "Seek urgent care for a sudden severe headache, headache with fever and a stiff neck, weakness, or a change in speech or vision."
+  },
+  {
+    "id": "gastroenteritis",
+    "name": "Gastroenteritis (Stomach Flu)",
+    "definition": "Inflammation of the stomach and intestines, usually caused by a viral or bacterial infection, leading to diarrhea and vomiting.",
+    "symptoms": ["diarrhea", "vomiting", "nausea", "abdominal-pain", "loss-of-appetite", "fever", "headache", "dehydration-signs"],
+    "risk_factors": ["contaminated-food-water", "poor-sanitation", "close-contact-infected", "young-age", "weakened-immune-system"],
+    "consultations": ["general-practitioner"],
+    "sources": ["src-nhs-gastroenteritis"],
+    "note": "Most cases settle within a few days. The main risk is dehydration, especially in young children and older adults. It is not the same as influenza despite the nickname 'stomach flu'.",
+    "when_to_seek_care": "Seek advice if symptoms last more than a week, there is blood in the stool, or signs of dehydration develop."
+  },
+  {
+    "id": "uti",
+    "name": "Urinary Tract Infection (UTI)",
+    "definition": "An infection of the urinary system, most often the bladder, causing burning when passing urine and needing to urinate often.",
+    "symptoms": ["burning-urination", "frequent-urination", "cloudy-strong-urine", "pelvic-pain", "blood-in-urine", "fever", "back-pain", "confusion"],
+    "risk_factors": ["older-age", "pregnancy", "diabetes-history", "urinary-catheter", "weakened-immune-system"],
+    "consultations": ["general-practitioner", "urologist"],
+    "sources": ["src-nhs-uti"],
+    "note": "A UTI that spreads to the kidneys can cause fever and back pain and needs prompt medical assessment. Confusion can be the main sign in older adults.",
+    "when_to_seek_care": "Seek urgent care for fever with back or side pain, shaking chills, vomiting, or confusion."
+  },
+  {
+    "id": "allergic-rhinitis",
+    "name": "Allergic Rhinitis (Hay Fever)",
+    "definition": "An allergic reaction of the nose and eyes to substances such as pollen, dust mites or animal dander.",
+    "symptoms": ["sneezing", "runny-nose", "nasal-congestion", "itchy-watery-eyes", "fatigue", "headache"],
+    "risk_factors": ["allergic-history", "pollen-exposure", "dust-or-pet-exposure", "family-history-asthma"],
+    "consultations": ["general-practitioner", "allergist-immunologist"],
+    "sources": ["src-nhs-allergic-rhinitis"],
+    "note": "Symptoms are often seasonal or triggered by a specific exposure, and there is usually no fever. This helps distinguish it from a cold.",
+    "when_to_seek_care": "Seek advice if symptoms are not controlled by usual treatment or interfere with sleep, work or school."
+  },
+  {
+    "id": "sinusitis",
+    "name": "Sinusitis (Sinus Infection)",
+    "definition": "Inflammation of the sinuses, often after a cold, causing facial pain, a blocked nose and headache.",
+    "symptoms": ["facial-pain", "nasal-congestion", "runny-nose", "headache", "tooth-pain", "productive-cough", "fever", "loss-of-smell-taste"],
+    "risk_factors": ["allergic-history", "smoking", "weakened-immune-system", "secondhand-smoke"],
+    "consultations": ["general-practitioner", "ent-specialist"],
+    "sources": ["src-nhs-sinusitis"],
+    "note": "Most sinus infections are viral and improve within two to three weeks. Facial pain with a blocked nose is typical.",
+    "when_to_seek_care": "Seek advice if symptoms are severe, last more than three weeks, or if there is swelling around the eye."
+  },
+  {
+    "id": "dengue",
+    "name": "Dengue Fever",
+    "definition": "A mosquito-borne viral infection common in tropical and subtropical areas, causing high fever, headache and severe muscle and joint pain.",
+    "symptoms": ["high-fever", "headache", "eye-pain", "muscle-pain", "joint-pain", "rash", "nausea", "vomiting", "fatigue", "bleeding-gums-nosebleeds"],
+    "risk_factors": ["mosquito-exposure", "travel-to-endemic-area"],
+    "consultations": ["general-practitioner", "infectious-disease-specialist"],
+    "sources": ["src-who-dengue"],
+    "note": "Most people recover in one to two weeks. Severe dengue can develop after the fever settles, so warning signs need urgent assessment.",
+    "when_to_seek_care": "Seek urgent care for severe abdominal pain, persistent vomiting, bleeding gums or nosebleeds, drowsiness, or difficulty breathing."
+  },
+  {
+    "id": "malaria",
+    "name": "Malaria",
+    "definition": "A parasitic infection spread by mosquito bites in endemic regions, typically causing cycles of fever, chills and sweating.",
+    "symptoms": ["fever", "chills", "sweating", "headache", "nausea", "vomiting", "muscle-pain", "fatigue"],
+    "risk_factors": ["mosquito-exposure", "travel-to-endemic-area", "pregnancy", "young-age"],
+    "consultations": ["general-practitioner", "infectious-disease-specialist"],
+    "sources": ["src-who-malaria"],
+    "note": "Malaria can become severe quickly. Fever after travel to a malaria area is a reason to seek medical assessment promptly, even if preventive medicines were taken.",
+    "when_to_seek_care": "Seek urgent medical care for fever after travel to a malaria-endemic area, or for confusion, breathing difficulty or dark urine."
+  },
+  {
+    "id": "diabetes",
+    "name": "Diabetes Mellitus",
+    "definition": "A long-term condition in which blood glucose is too high because the body does not make enough insulin or cannot use it properly.",
+    "symptoms": ["increased-thirst", "frequent-urination", "fatigue", "weight-loss", "blurred-vision", "slow-healing-wounds", "increased-hunger", "numbness-tingling"],
+    "risk_factors": ["family-history-diabetes", "obesity", "older-age", "physical-inactivity"],
+    "consultations": ["general-practitioner", "endocrinologist"],
+    "sources": ["src-nhs-diabetes", "src-nhs-type2-symptoms", "src-medlineplus-diabetes"],
+    "note": "Type 2 diabetes can develop slowly and may cause no obvious symptoms. Diagnosis requires blood tests, not symptom matching.",
+    "when_to_seek_care": "Seek urgent care for very high thirst with vomiting, deep rapid breathing, drowsiness, or confusion, which can indicate a serious glucose emergency."
+  },
+  {
+    "id": "hypertension",
+    "name": "Hypertension (High Blood Pressure)",
+    "definition": "Persistently raised blood pressure, which usually causes no symptoms but increases the long-term risk of heart disease and stroke.",
+    "symptoms": ["headache", "dizziness", "blurred-vision", "shortness-of-breath", "chest-pain", "nosebleeds"],
+    "risk_factors": ["older-age", "family-history-hypertension", "obesity", "high-salt-diet", "physical-inactivity", "smoking", "alcohol-use", "stress"],
+    "consultations": ["general-practitioner", "cardiologist"],
+    "sources": ["src-nhs-hypertension", "src-medlineplus-hypertension"],
+    "note": "High blood pressure is usually silent. It is detected by measuring blood pressure, not by matching symptoms, so this condition should never be inferred from symptoms alone.",
+    "when_to_seek_care": "Seek urgent care for very high blood pressure with chest pain, severe headache, breathlessness, or vision changes."
+  },
+  {
+    "id": "iron-deficiency-anemia",
+    "name": "Iron-Deficiency Anemia",
+    "definition": "A condition in which low iron stores reduce the production of healthy red blood cells, causing tiredness and pale skin.",
+    "symptoms": ["fatigue", "pale-skin", "shortness-of-breath", "dizziness", "cold-hands-feet", "rapid-heartbeat", "headache", "brittle-nails"],
+    "risk_factors": ["heavy-menstrual-bleeding", "pregnancy", "iron-poor-diet", "blood-loss", "older-age"],
+    "consultations": ["general-practitioner", "hematologist"],
+    "sources": ["src-nhs-iron-deficiency-anaemia"],
+    "note": "Anemia is confirmed with a blood test. In adults, iron deficiency can sometimes indicate ongoing blood loss, so the cause needs assessment.",
+    "when_to_seek_care": "Seek advice for persistent tiredness, breathlessness on mild exertion, or blood in the stool."
+  },
+  {
+    "id": "gerd",
+    "name": "Gastroesophageal Reflux Disease (GERD)",
+    "definition": "A condition in which stomach acid flows back into the food pipe, causing heartburn and sometimes acid regurgitation.",
+    "symptoms": ["heartburn", "regurgitation", "chest-pain", "difficulty-swallowing", "hoarse-voice", "dry-cough", "nausea", "bloating"],
+    "risk_factors": ["obesity", "pregnancy", "smoking", "hiatal-hernia", "large-fatty-meals", "alcohol-use"],
+    "consultations": ["general-practitioner", "gastroenterologist"],
+    "sources": ["src-nhs-gerd"],
+    "note": "Occasional reflux is common; GERD describes persistent or troublesome reflux. Chest pain should never be assumed to be reflux without medical assessment.",
+    "when_to_seek_care": "Seek urgent care for chest pain with sweating or breathlessness, difficulty swallowing, or vomiting blood."
+  },
+  {
+    "id": "acute-bronchitis",
+    "name": "Acute Bronchitis",
+    "definition": "Short-term inflammation of the larger airways, usually after a viral infection, causing a cough that may produce phlegm.",
+    "symptoms": ["cough", "productive-cough", "chest-tightness", "sore-throat", "fatigue", "wheezing", "shortness-of-breath", "fever"],
+    "risk_factors": ["smoking", "secondhand-smoke", "occupational-exposure", "weakened-immune-system", "close-contact-infected"],
+    "consultations": ["general-practitioner", "pulmonologist"],
+    "sources": ["src-nhs-bronchitis"],
+    "note": "Most cases are viral and settle within a few weeks. Antibiotics are usually not needed and a cough can last for several weeks.",
+    "when_to_seek_care": "Seek advice if the cough lasts more than three weeks, worsens, or is accompanied by breathlessness, chest pain or coughing up blood."
+  },
+  {
+    "id": "tonsillitis",
+    "name": "Tonsillitis",
+    "definition": "Inflammation of the tonsils, usually caused by a viral or bacterial infection, causing a sore throat and painful swallowing.",
+    "symptoms": ["sore-throat", "difficulty-swallowing", "fever", "swollen-lymph-nodes", "headache", "ear-pain", "fatigue", "white-patches-tonsils"],
+    "risk_factors": ["young-age", "close-contact-infected", "weakened-immune-system", "close-contact-sick-children"],
+    "consultations": ["general-practitioner", "ent-specialist"],
+    "sources": ["src-nhs-tonsillitis"],
+    "note": "Most cases are viral and improve within a week. White patches and swollen glands can occur with both viral and bacterial tonsillitis.",
+    "when_to_seek_care": "Seek urgent care if the person cannot swallow fluids, has difficulty breathing, or has a muffled voice with drooling."
+  },
+  {
+    "id": "food-poisoning",
+    "name": "Food Poisoning",
+    "definition": "Illness caused by eating food or drinking water contaminated with bacteria, viruses, toxins or parasites, usually causing vomiting and diarrhea.",
+    "symptoms": ["nausea", "vomiting", "diarrhea", "abdominal-pain", "fever", "chills", "headache", "dehydration-signs", "bloody-stool", "loss-of-appetite"],
+    "risk_factors": ["contaminated-food-water", "poor-sanitation"],
+    "consultations": ["general-practitioner"],
+    "sources": ["src-nhs-food-poisoning"],
+    "note": "Symptoms often start within hours to a few days of eating contaminated food. Most people recover without treatment, but dehydration is a risk.",
+    "when_to_seek_care": "Seek advice if there is blood in the stool, symptoms last more than a week, or signs of dehydration develop."
+  },
+  {
+    "id": "dehydration",
+    "name": "Dehydration",
+    "definition": "A loss of body water that stops the body working normally, commonly caused by vomiting, diarrhea, fever, heat or intense exercise.",
+    "symptoms": ["increased-thirst", "dehydration-signs", "dizziness", "fatigue", "headache", "confusion", "rapid-heartbeat", "fainting"],
+    "risk_factors": ["hot-weather", "intense-exercise", "vomiting-or-diarrhea", "older-age", "young-age", "diabetes-history"],
+    "consultations": ["general-practitioner"],
+    "sources": ["src-nhs-dehydration"],
+    "note": "Dehydration is a consequence of fluid loss rather than a disease in itself. Young children and older adults can become dehydrated quickly.",
+    "when_to_seek_care": "Seek urgent care for confusion, fainting, not passing urine, or a rapid heartbeat."
+  }
+]

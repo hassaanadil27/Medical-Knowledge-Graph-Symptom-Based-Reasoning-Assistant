@@ -1,0 +1,530 @@
+[
+  {
+    "id": "fever",
+    "name": "Fever",
+    "definition": "A body temperature that is higher than normal (usually taken as 38 degrees Celsius or above).",
+    "weight": 1.25,
+    "aliases": ["high temperature", "temperature", "feverish", "pyrexia"],
+    "emergency": false
+  },
+  {
+    "id": "high-fever",
+    "name": "High Fever",
+    "definition": "A marked rise in body temperature, commonly described as a high fever in dengue and other infections.",
+    "weight": 1.5,
+    "aliases": ["very high temperature", "high temperature"],
+    "emergency": false
+  },
+  {
+    "id": "chills",
+    "name": "Chills",
+    "definition": "Feeling cold and shivering, often together with a rise in body temperature.",
+    "weight": 1.25,
+    "aliases": ["shivering", "feeling cold", "rigors"],
+    "emergency": false
+  },
+  {
+    "id": "cough",
+    "name": "Cough",
+    "definition": "A reflex action that clears the airways, often caused by irritation or infection of the respiratory tract.",
+    "weight": 1.0,
+    "aliases": ["coughing", "persistent cough"],
+    "emergency": false
+  },
+  {
+    "id": "dry-cough",
+    "name": "Dry Cough",
+    "definition": "A cough that does not produce mucus or phlegm.",
+    "weight": 1.25,
+    "aliases": ["non-productive cough", "tickly cough"],
+    "emergency": false
+  },
+  {
+    "id": "productive-cough",
+    "name": "Productive Cough (Phlegm)",
+    "definition": "A cough that brings up mucus or phlegm from the chest.",
+    "weight": 1.5,
+    "aliases": ["wet cough", "cough with phlegm", "cough with mucus", "chesty cough"],
+    "emergency": false
+  },
+  {
+    "id": "sore-throat",
+    "name": "Sore Throat",
+    "definition": "Pain, scratchiness or irritation of the throat, often worse when swallowing.",
+    "weight": 1.25,
+    "aliases": ["throat pain", "painful throat", "scratchy throat"],
+    "emergency": false
+  },
+  {
+    "id": "runny-nose",
+    "name": "Runny Nose",
+    "definition": "A flow of watery or thick fluid from the nose.",
+    "weight": 1.0,
+    "aliases": ["nasal discharge", "nose running", "rhinorrhoea"],
+    "emergency": false
+  },
+  {
+    "id": "nasal-congestion",
+    "name": "Nasal Congestion",
+    "definition": "A blocked or stuffy nose caused by swelling of the nasal passages.",
+    "weight": 1.0,
+    "aliases": ["blocked nose", "stuffy nose", "nasal blockage"],
+    "emergency": false
+  },
+  {
+    "id": "sneezing",
+    "name": "Sneezing",
+    "definition": "A sudden involuntary burst of air through the nose and mouth, often triggered by irritation or allergy.",
+    "weight": 1.25,
+    "aliases": ["sneeze", "sneezing fits"],
+    "emergency": false
+  },
+  {
+    "id": "headache",
+    "name": "Headache",
+    "definition": "Pain or discomfort anywhere in the head or neck region.",
+    "weight": 1.0,
+    "aliases": ["head pain", "head ache"],
+    "emergency": false
+  },
+  {
+    "id": "fatigue",
+    "name": "Fatigue",
+    "definition": "An unusual feeling of tiredness, low energy or lack of stamina.",
+    "weight": 1.0,
+    "aliases": ["tiredness", "exhaustion", "low energy", "weakness", "lethargy"],
+    "emergency": false
+  },
+  {
+    "id": "body-aches",
+    "name": "Body Aches",
+    "definition": "Generalised aching or soreness in the muscles and body, common in viral infections.",
+    "weight": 1.25,
+    "aliases": ["body ache", "aching body", "general aches", "myalgia"],
+    "emergency": false
+  },
+  {
+    "id": "muscle-pain",
+    "name": "Muscle Pain",
+    "definition": "Pain or tenderness in one or more muscles.",
+    "weight": 1.0,
+    "aliases": ["muscle ache", "muscular pain", "myalgia"],
+    "emergency": false
+  },
+  {
+    "id": "shortness-of-breath",
+    "name": "Shortness of Breath",
+    "definition": "Difficulty breathing or a feeling of not getting enough air.",
+    "weight": 1.5,
+    "aliases": ["breathlessness", "difficulty breathing", "hard to breathe", "dyspnoea", "breathless"],
+    "emergency": false
+  },
+  {
+    "id": "wheezing",
+    "name": "Wheezing",
+    "definition": "A whistling or squeaky sound when breathing, caused by narrowed airways.",
+    "weight": 1.5,
+    "aliases": ["whistling breathing", "wheeze"],
+    "emergency": false
+  },
+  {
+    "id": "chest-pain",
+    "name": "Chest Pain",
+    "definition": "Pain, tightness or discomfort in the chest area.",
+    "weight": 1.5,
+    "aliases": ["chest discomfort", "pain in chest"],
+    "emergency": false
+  },
+  {
+    "id": "chest-tightness",
+    "name": "Chest Tightness",
+    "definition": "A feeling of pressure or squeezing in the chest.",
+    "weight": 1.5,
+    "aliases": ["tight chest", "chest pressure", "chest heaviness"],
+    "emergency": false
+  },
+  {
+    "id": "rapid-breathing",
+    "name": "Rapid Breathing",
+    "definition": "Breathing noticeably faster than usual.",
+    "weight": 1.75,
+    "aliases": ["fast breathing", "breathing fast", "tachypnoea"],
+    "emergency": false
+  },
+  {
+    "id": "bluish-lips",
+    "name": "Bluish Lips or Face",
+    "definition": "A blue or grey tint to the lips, face or fingertips, which can indicate low oxygen levels.",
+    "weight": 2.0,
+    "aliases": ["blue lips", "blue face", "cyanosis"],
+    "emergency": true
+  },
+  {
+    "id": "nausea",
+    "name": "Nausea",
+    "definition": "An unpleasant feeling of sickness or the urge to vomit.",
+    "weight": 1.0,
+    "aliases": ["feeling sick", "queasy", "sick to stomach"],
+    "emergency": false
+  },
+  {
+    "id": "vomiting",
+    "name": "Vomiting",
+    "definition": "Throwing up the contents of the stomach through the mouth.",
+    "weight": 1.25,
+    "aliases": ["throwing up", "being sick", "vomit"],
+    "emergency": false
+  },
+  {
+    "id": "diarrhea",
+    "name": "Diarrhea",
+    "definition": "Passing loose or watery stools more often than usual.",
+    "weight": 1.25,
+    "aliases": ["diarrhoea", "loose stools", "watery stools"],
+    "emergency": false
+  },
+  {
+    "id": "abdominal-pain",
+    "name": "Abdominal Pain",
+    "definition": "Pain or cramping in the belly or stomach area.",
+    "weight": 1.0,
+    "aliases": ["stomach pain", "stomach ache", "tummy ache", "belly pain", "abdominal cramps"],
+    "emergency": false
+  },
+  {
+    "id": "loss-of-appetite",
+    "name": "Loss of Appetite",
+    "definition": "A reduced desire to eat.",
+    "weight": 1.0,
+    "aliases": ["not hungry", "poor appetite", "appetite loss"],
+    "emergency": false
+  },
+  {
+    "id": "increased-thirst",
+    "name": "Increased Thirst",
+    "definition": "Feeling thirsty much more often than usual.",
+    "weight": 1.5,
+    "aliases": ["excessive thirst", "very thirsty", "polydipsia"],
+    "emergency": false
+  },
+  {
+    "id": "frequent-urination",
+    "name": "Frequent Urination",
+    "definition": "Needing to pass urine more often than usual.",
+    "weight": 1.5,
+    "aliases": ["peeing often", "urinating frequently", "passing urine often", "frequency of urination"],
+    "emergency": false
+  },
+  {
+    "id": "burning-urination",
+    "name": "Burning Urination",
+    "definition": "A burning or stinging feeling when passing urine.",
+    "weight": 1.75,
+    "aliases": ["painful urination", "burning when peeing", "dysuria", "stinging urination"],
+    "emergency": false
+  },
+  {
+    "id": "cloudy-strong-urine",
+    "name": "Cloudy or Strong-Smelling Urine",
+    "definition": "Urine that looks cloudy or has an unusually strong smell.",
+    "weight": 1.75,
+    "aliases": ["smelly urine", "cloudy urine", "strong smelling pee"],
+    "emergency": false
+  },
+  {
+    "id": "blood-in-urine",
+    "name": "Blood in Urine",
+    "definition": "Visible blood or a red or pink colour in the urine.",
+    "weight": 2.0,
+    "aliases": ["haematuria", "bloody urine", "red urine"],
+    "emergency": false
+  },
+  {
+    "id": "pelvic-pain",
+    "name": "Pelvic Pain",
+    "definition": "Pain in the lower part of the belly, below the navel.",
+    "weight": 1.5,
+    "aliases": ["lower belly pain", "lower abdominal pain", "pain in pelvis"],
+    "emergency": false
+  },
+  {
+    "id": "back-pain",
+    "name": "Back Pain",
+    "definition": "Pain in the back, including the lower back or the side of the back.",
+    "weight": 1.0,
+    "aliases": ["backache", "lower back pain", "flank pain"],
+    "emergency": false
+  },
+  {
+    "id": "dizziness",
+    "name": "Dizziness",
+    "definition": "A feeling of light-headedness, unsteadiness or spinning.",
+    "weight": 1.0,
+    "aliases": ["light headed", "lightheadedness", "vertigo", "dizzy"],
+    "emergency": false
+  },
+  {
+    "id": "dehydration-signs",
+    "name": "Signs of Dehydration",
+    "definition": "Dry mouth, dark urine, reduced urination, or reduced skin elasticity.",
+    "weight": 1.5,
+    "aliases": ["dry mouth", "dark urine", "dehydrated", "not passing urine"],
+    "emergency": false
+  },
+  {
+    "id": "rash",
+    "name": "Rash",
+    "definition": "A change in the colour or texture of the skin, such as red spots or blotches.",
+    "weight": 1.25,
+    "aliases": ["skin rash", "red spots", "spots on skin", "skin eruption"],
+    "emergency": false
+  },
+  {
+    "id": "joint-pain",
+    "name": "Joint Pain",
+    "definition": "Pain, aching or stiffness in one or more joints.",
+    "weight": 1.5,
+    "aliases": ["painful joints", "arthralgia", "aching joints"],
+    "emergency": false
+  },
+  {
+    "id": "eye-pain",
+    "name": "Eye Pain",
+    "definition": "Pain or a burning feeling behind or around the eyes.",
+    "weight": 1.5,
+    "aliases": ["pain in eyes", "painful eyes", "retro-orbital pain"],
+    "emergency": false
+  },
+  {
+    "id": "light-sensitivity",
+    "name": "Sensitivity to Light",
+    "definition": "Discomfort or pain in the eyes when exposed to light.",
+    "weight": 1.75,
+    "aliases": ["photophobia", "light hurts eyes", "sensitive to light"],
+    "emergency": false
+  },
+  {
+    "id": "blurred-vision",
+    "name": "Blurred Vision",
+    "definition": "Vision that is not clear or sharp.",
+    "weight": 1.5,
+    "aliases": ["blurry vision", "vision blurring", "cannot see clearly"],
+    "emergency": false
+  },
+  {
+    "id": "visual-disturbance",
+    "name": "Visual Disturbance (Aura)",
+    "definition": "Temporary visual changes such as flashing lights, zig-zag lines or blind spots.",
+    "weight": 1.75,
+    "aliases": ["aura", "flashing lights", "zig zag lines", "visual aura"],
+    "emergency": false
+  },
+  {
+    "id": "confusion",
+    "name": "Confusion",
+    "definition": "Difficulty thinking clearly, disorientation, or unusual drowsiness.",
+    "weight": 2.0,
+    "aliases": ["disorientation", "confused", "drowsy", "altered mental state"],
+    "emergency": true
+  },
+  {
+    "id": "fainting",
+    "name": "Fainting",
+    "definition": "A brief loss of consciousness.",
+    "weight": 2.0,
+    "aliases": ["passed out", "loss of consciousness", "syncope", "blackout"],
+    "emergency": true
+  },
+  {
+    "id": "weight-loss",
+    "name": "Unexplained Weight Loss",
+    "definition": "Losing weight without trying to, over a short period.",
+    "weight": 1.75,
+    "aliases": ["losing weight", "weight loss without trying"],
+    "emergency": false
+  },
+  {
+    "id": "increased-hunger",
+    "name": "Increased Hunger",
+    "definition": "Feeling hungry much more often or more intensely than usual.",
+    "weight": 1.5,
+    "aliases": ["always hungry", "excessive hunger", "polyphagia"],
+    "emergency": false
+  },
+  {
+    "id": "slow-healing-wounds",
+    "name": "Slow-Healing Wounds",
+    "definition": "Cuts, sores or bruises that take longer than usual to heal.",
+    "weight": 1.75,
+    "aliases": ["slow healing", "wounds heal slowly", "cuts heal slowly"],
+    "emergency": false
+  },
+  {
+    "id": "numbness-tingling",
+    "name": "Numbness or Tingling",
+    "definition": "A loss of feeling or a pins-and-needles sensation, usually in the hands or feet.",
+    "weight": 1.75,
+    "aliases": ["pins and needles", "numb hands", "tingling hands", "neuropathy"],
+    "emergency": false
+  },
+  {
+    "id": "sweating",
+    "name": "Excessive Sweating",
+    "definition": "Sweating more than usual, often with fever or chills.",
+    "weight": 1.0,
+    "aliases": ["sweats", "night sweats", "profuse sweating", "sweaty"],
+    "emergency": false
+  },
+  {
+    "id": "swollen-lymph-nodes",
+    "name": "Swollen Lymph Nodes",
+    "definition": "Tender or enlarged glands in the neck, armpits or groin.",
+    "weight": 1.5,
+    "aliases": ["swollen glands", "enlarged lymph nodes", "tender glands"],
+    "emergency": false
+  },
+  {
+    "id": "facial-pain",
+    "name": "Facial Pain or Pressure",
+    "definition": "Pain, pressure or fullness in the face, cheeks, around the eyes or forehead.",
+    "weight": 1.5,
+    "aliases": ["face pain", "facial pressure", "pain in face", "cheek pain"],
+    "emergency": false
+  },
+  {
+    "id": "tooth-pain",
+    "name": "Tooth Pain",
+    "definition": "Pain in a tooth or in the upper jaw, sometimes felt with sinus infection.",
+    "weight": 1.5,
+    "aliases": ["toothache", "aching tooth", "dental pain"],
+    "emergency": false
+  },
+  {
+    "id": "ear-pain",
+    "name": "Ear Pain",
+    "definition": "Pain or pressure in one or both ears.",
+    "weight": 1.5,
+    "aliases": ["earache", "painful ear", "ear pressure"],
+    "emergency": false
+  },
+  {
+    "id": "heartburn",
+    "name": "Heartburn",
+    "definition": "A burning feeling in the chest, usually behind the breastbone, that may rise towards the throat.",
+    "weight": 1.5,
+    "aliases": ["acid reflux", "burning chest", "burning in chest"],
+    "emergency": false
+  },
+  {
+    "id": "regurgitation",
+    "name": "Acid Regurgitation",
+    "definition": "Stomach contents or sour fluid coming back up into the throat or mouth.",
+    "weight": 1.75,
+    "aliases": ["acid coming up", "sour taste in mouth", "food coming back up"],
+    "emergency": false
+  },
+  {
+    "id": "difficulty-swallowing",
+    "name": "Difficulty Swallowing",
+    "definition": "Trouble or pain when swallowing food, drink or saliva.",
+    "weight": 1.75,
+    "aliases": ["painful swallowing", "cannot swallow", "odynophagia", "dysphagia"],
+    "emergency": false
+  },
+  {
+    "id": "hoarse-voice",
+    "name": "Hoarse Voice",
+    "definition": "A rough, raspy or weak voice.",
+    "weight": 1.25,
+    "aliases": ["raspy voice", "lost voice", "hoarseness"],
+    "emergency": false
+  },
+  {
+    "id": "pale-skin",
+    "name": "Pale Skin",
+    "definition": "Skin that looks lighter than usual, including the lips, gums or inside of the eyelids.",
+    "weight": 1.5,
+    "aliases": ["paleness", "pallor", "pale complexion"],
+    "emergency": false
+  },
+  {
+    "id": "cold-hands-feet",
+    "name": "Cold Hands and Feet",
+    "definition": "Hands and feet that feel unusually cold.",
+    "weight": 1.25,
+    "aliases": ["cold extremities", "cold fingers and toes"],
+    "emergency": false
+  },
+  {
+    "id": "rapid-heartbeat",
+    "name": "Rapid Heartbeat",
+    "definition": "A heartbeat that feels faster than usual.",
+    "weight": 1.5,
+    "aliases": ["fast heart rate", "palpitations", "racing heart", "tachycardia"],
+    "emergency": false
+  },
+  {
+    "id": "brittle-nails",
+    "name": "Brittle Nails",
+    "definition": "Nails that break, split or peel easily.",
+    "weight": 1.75,
+    "aliases": ["weak nails", "breaking nails", "spoon-shaped nails"],
+    "emergency": false
+  },
+  {
+    "id": "itchy-watery-eyes",
+    "name": "Itchy or Watery Eyes",
+    "definition": "Eyes that itch, water or feel irritated, often with allergy.",
+    "weight": 1.5,
+    "aliases": ["itchy eyes", "watery eyes", "eye itching", "red eyes"],
+    "emergency": false
+  },
+  {
+    "id": "loss-of-smell-taste",
+    "name": "Loss of Smell or Taste",
+    "definition": "A reduced or lost ability to smell or taste.",
+    "weight": 2.0,
+    "aliases": ["cannot smell", "cannot taste", "lost sense of smell", "anosmia", "loss of taste"],
+    "emergency": false
+  },
+  {
+    "id": "bleeding-gums-nosebleeds",
+    "name": "Bleeding Gums or Nosebleeds",
+    "definition": "Bleeding from the gums or nose without an obvious injury.",
+    "weight": 2.0,
+    "aliases": ["bleeding gums", "nose bleeds", "nosebleed"],
+    "emergency": true
+  },
+  {
+    "id": "nosebleeds",
+    "name": "Nosebleeds",
+    "definition": "Bleeding from the nose.",
+    "weight": 1.5,
+    "aliases": ["nose bleeds", "epistaxis"],
+    "emergency": false
+  },
+  {
+    "id": "white-patches-tonsils",
+    "name": "White Patches on Tonsils",
+    "definition": "White or yellow coating or spots on the tonsils at the back of the throat.",
+    "weight": 2.0,
+    "aliases": ["white spots on throat", "pus on tonsils", "white patches in throat"],
+    "emergency": false
+  },
+  {
+    "id": "bloody-stool",
+    "name": "Blood in Stool",
+    "definition": "Visible blood in the stool or on toilet paper.",
+    "weight": 2.0,
+    "aliases": ["blood in stool", "bloody diarrhoea", "rectal bleeding"],
+    "emergency": false
+  },
+  {
+    "id": "bloating",
+    "name": "Bloating",
+    "definition": "A full, tight or swollen feeling in the abdomen.",
+    "weight": 1.25,
+    "aliases": ["bloated stomach", "abdominal bloating", "swollen belly"],
+    "emergency": false
+  }
+]

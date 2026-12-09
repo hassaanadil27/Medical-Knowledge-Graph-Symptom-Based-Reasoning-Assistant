@@ -1,0 +1,1492 @@
+# =====================================================================
+# Medical Knowledge Graph - Educational Prototype
+# Group 3: Awais Khan, M Hassaan Adil
+#
+# GENERATED FILE - do not edit by hand.
+# Edit the JSON files in data/ and run: python scripts/build_kg.py
+#
+# The graph contains source-supported medical facts (symptoms, risk
+# factors and usual consultation routes for 20 common conditions) plus
+# inverse relations derived by this script (mayIndicate, increasesRiskOf,
+# commonlyEvaluates). No relationship is invented here: every disease
+# entity links to the public medical sources that support it.
+# =====================================================================
+
+@prefix med:  <https://medkg.group3.edu/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+med:KnowledgeBase a owl:Ontology ;
+    rdfs:label "Medical Knowledge Graph and Symptom-Based Reasoning Assistant" ;
+    rdfs:comment "Educational knowledge base of 20 common conditions, their symptoms, risk factors and usual consultation routes. Not a diagnostic resource." ;
+    med:disclaimer "Educational prototype only. This knowledge base does not provide a medical diagnosis and must not be used for clinical decisions." .
+
+# ---------------------------------------------------------------------
+# 1. Medical sources (provenance)
+# ---------------------------------------------------------------------
+med:src-nhs-common-cold a med:Source ;
+    rdfs:label "Common cold" ;
+    med:identifier "src-nhs-common-cold" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/common-cold/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, spread and general advice for the common cold." .
+
+med:src-nhs-flu a med:Source ;
+    rdfs:label "Flu" ;
+    med:identifier "src-nhs-flu" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/flu/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, risk groups and general advice for influenza." .
+
+med:src-medlineplus-flu a med:Source ;
+    rdfs:label "Flu" ;
+    med:identifier "src-medlineplus-flu" ;
+    med:publisher "MedlinePlus (US National Library of Medicine, NIH)" ;
+    med:url "https://medlineplus.gov/flu.html" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Overview of influenza, its symptoms and transmission." .
+
+med:src-nhs-covid a med:Source ;
+    rdfs:label "COVID-19" ;
+    med:identifier "src-nhs-covid" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/coronavirus-covid-19/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms and general guidance for COVID-19." .
+
+med:src-medlineplus-covid a med:Source ;
+    rdfs:label "COVID-19 (Coronavirus Disease 2019)" ;
+    med:identifier "src-medlineplus-covid" ;
+    med:publisher "MedlinePlus (US National Library of Medicine, NIH)" ;
+    med:url "https://medlineplus.gov/covid19coronavirusdisease2019.html" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Overview of COVID-19 and its symptoms." .
+
+med:src-medlineplus-pneumonia a med:Source ;
+    rdfs:label "Pneumonia" ;
+    med:identifier "src-medlineplus-pneumonia" ;
+    med:publisher "MedlinePlus (US National Library of Medicine, NIH)" ;
+    med:url "https://medlineplus.gov/pneumonia.html" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Overview, symptoms and risk factors for pneumonia." .
+
+med:src-nhs-asthma a med:Source ;
+    rdfs:label "Asthma" ;
+    med:identifier "src-nhs-asthma" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/asthma/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, triggers and risk factors for asthma." .
+
+med:src-nhs-migraine a med:Source ;
+    rdfs:label "Migraine" ;
+    med:identifier "src-nhs-migraine" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/migraine/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, triggers and general advice for migraine." .
+
+med:src-nhs-gastroenteritis a med:Source ;
+    rdfs:label "Diarrhoea and vomiting" ;
+    med:identifier "src-nhs-gastroenteritis" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, causes and dehydration advice for gastroenteritis." .
+
+med:src-nhs-uti a med:Source ;
+    rdfs:label "Urinary tract infections (UTIs)" ;
+    med:identifier "src-nhs-uti" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/urinary-tract-infections-utis/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms and risk factors for urinary tract infection." .
+
+med:src-nhs-allergic-rhinitis a med:Source ;
+    rdfs:label "Allergic rhinitis" ;
+    med:identifier "src-nhs-allergic-rhinitis" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/allergic-rhinitis/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, triggers and treatment of allergic rhinitis (hay fever)." .
+
+med:src-nhs-sinusitis a med:Source ;
+    rdfs:label "Sinusitis (sinus infection)" ;
+    med:identifier "src-nhs-sinusitis" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/sinusitis-sinus-infection/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms and risk factors for sinusitis." .
+
+med:src-who-dengue a med:Source ;
+    rdfs:label "Dengue and severe dengue" ;
+    med:identifier "src-who-dengue" ;
+    med:publisher "World Health Organization (WHO)" ;
+    med:url "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, warning signs, transmission and risk factors for dengue." .
+
+med:src-who-malaria a med:Source ;
+    rdfs:label "Malaria" ;
+    med:identifier "src-who-malaria" ;
+    med:publisher "World Health Organization (WHO)" ;
+    med:url "https://www.who.int/news-room/fact-sheets/detail/malaria" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, transmission and risk factors for malaria." .
+
+med:src-nhs-diabetes a med:Source ;
+    rdfs:label "Diabetes" ;
+    med:identifier "src-nhs-diabetes" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/diabetes/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Overview of diabetes, its types and complications." .
+
+med:src-nhs-type2-symptoms a med:Source ;
+    rdfs:label "Type 2 diabetes: symptoms" ;
+    med:identifier "src-nhs-type2-symptoms" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/type-2-diabetes/symptoms/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Common symptoms of type 2 diabetes." .
+
+med:src-medlineplus-diabetes a med:Source ;
+    rdfs:label "Diabetes" ;
+    med:identifier "src-medlineplus-diabetes" ;
+    med:publisher "MedlinePlus (US National Library of Medicine, NIH)" ;
+    med:url "https://medlineplus.gov/diabetes.html" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Overview, symptoms and risk factors for diabetes." .
+
+med:src-nhs-hypertension a med:Source ;
+    rdfs:label "High blood pressure (hypertension)" ;
+    med:identifier "src-nhs-hypertension" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Overview, risk factors and the fact that high blood pressure often has no symptoms." .
+
+med:src-medlineplus-hypertension a med:Source ;
+    rdfs:label "High Blood Pressure" ;
+    med:identifier "src-medlineplus-hypertension" ;
+    med:publisher "MedlinePlus (US National Library of Medicine, NIH)" ;
+    med:url "https://medlineplus.gov/highbloodpressure.html" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Overview and risk factors for high blood pressure." .
+
+med:src-nhs-iron-deficiency-anaemia a med:Source ;
+    rdfs:label "Iron deficiency anaemia" ;
+    med:identifier "src-nhs-iron-deficiency-anaemia" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/iron-deficiency-anaemia/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, causes and risk factors for iron deficiency anemia." .
+
+med:src-nhs-gerd a med:Source ;
+    rdfs:label "Heartburn and acid reflux" ;
+    med:identifier "src-nhs-gerd" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms and triggers of acid reflux and GORD (GERD)." .
+
+med:src-nhs-bronchitis a med:Source ;
+    rdfs:label "Bronchitis" ;
+    med:identifier "src-nhs-bronchitis" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/bronchitis/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms and causes of acute bronchitis." .
+
+med:src-nhs-tonsillitis a med:Source ;
+    rdfs:label "Tonsillitis" ;
+    med:identifier "src-nhs-tonsillitis" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/tonsillitis/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms and causes of tonsillitis." .
+
+med:src-nhs-food-poisoning a med:Source ;
+    rdfs:label "Food poisoning" ;
+    med:identifier "src-nhs-food-poisoning" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/food-poisoning/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, causes and dehydration advice for food poisoning." .
+
+med:src-nhs-dehydration a med:Source ;
+    rdfs:label "Dehydration" ;
+    med:identifier "src-nhs-dehydration" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/dehydration/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Symptoms, causes and risk factors for dehydration." .
+
+med:src-medlineplus-fever a med:Source ;
+    rdfs:label "Fever" ;
+    med:identifier "src-medlineplus-fever" ;
+    med:publisher "MedlinePlus (US National Library of Medicine, NIH)" ;
+    med:url "https://medlineplus.gov/fever.html" ;
+    med:accessed "2026-11-18" ;
+    med:supports "General information about fever and when to seek care." .
+
+med:src-nhs-fever-adults a med:Source ;
+    rdfs:label "High temperature (fever) in adults" ;
+    med:identifier "src-nhs-fever-adults" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/fever-in-adults/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "General information about fever in adults." .
+
+med:src-nhs-chest-pain a med:Source ;
+    rdfs:label "Chest pain" ;
+    med:identifier "src-nhs-chest-pain" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/chest-pain/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Urgent-care guidance for chest pain." .
+
+med:src-nhs-shortness-of-breath a med:Source ;
+    rdfs:label "Shortness of breath" ;
+    med:identifier "src-nhs-shortness-of-breath" ;
+    med:publisher "NHS (UK National Health Service)" ;
+    med:url "https://www.nhs.uk/conditions/shortness-of-breath/" ;
+    med:accessed "2026-11-18" ;
+    med:supports "Urgent-care guidance for shortness of breath." .
+
+# ---------------------------------------------------------------------
+# 2. Symptoms
+# ---------------------------------------------------------------------
+med:fever a med:Symptom ;
+    rdfs:label "Fever" ;
+    med:identifier "fever" ;
+    med:definition "A body temperature that is higher than normal (usually taken as 38 degrees Celsius or above)." ;
+    med:symptomWeight 1.25 ;
+    med:alias "high temperature" ;
+    med:alias "temperature" ;
+    med:alias "feverish" ;
+    med:alias "pyrexia" ;
+    med:mayIndicate med:acute-bronchitis, med:common-cold, med:covid-19, med:food-poisoning, med:gastroenteritis, med:influenza, med:malaria, med:pneumonia, med:sinusitis, med:tonsillitis, med:uti .
+
+med:high-fever a med:Symptom ;
+    rdfs:label "High Fever" ;
+    med:identifier "high-fever" ;
+    med:definition "A marked rise in body temperature, commonly described as a high fever in dengue and other infections." ;
+    med:symptomWeight 1.5 ;
+    med:alias "very high temperature" ;
+    med:alias "high temperature" ;
+    med:mayIndicate med:dengue .
+
+med:chills a med:Symptom ;
+    rdfs:label "Chills" ;
+    med:identifier "chills" ;
+    med:definition "Feeling cold and shivering, often together with a rise in body temperature." ;
+    med:symptomWeight 1.25 ;
+    med:alias "shivering" ;
+    med:alias "feeling cold" ;
+    med:alias "rigors" ;
+    med:mayIndicate med:covid-19, med:food-poisoning, med:influenza, med:malaria, med:pneumonia .
+
+med:cough a med:Symptom ;
+    rdfs:label "Cough" ;
+    med:identifier "cough" ;
+    med:definition "A reflex action that clears the airways, often caused by irritation or infection of the respiratory tract." ;
+    med:symptomWeight 1.0 ;
+    med:alias "coughing" ;
+    med:alias "persistent cough" ;
+    med:mayIndicate med:acute-bronchitis, med:asthma, med:common-cold, med:covid-19, med:influenza .
+
+med:dry-cough a med:Symptom ;
+    rdfs:label "Dry Cough" ;
+    med:identifier "dry-cough" ;
+    med:definition "A cough that does not produce mucus or phlegm." ;
+    med:symptomWeight 1.25 ;
+    med:alias "non-productive cough" ;
+    med:alias "tickly cough" ;
+    med:mayIndicate med:gerd .
+
+med:productive-cough a med:Symptom ;
+    rdfs:label "Productive Cough (Phlegm)" ;
+    med:identifier "productive-cough" ;
+    med:definition "A cough that brings up mucus or phlegm from the chest." ;
+    med:symptomWeight 1.5 ;
+    med:alias "wet cough" ;
+    med:alias "cough with phlegm" ;
+    med:alias "cough with mucus" ;
+    med:alias "chesty cough" ;
+    med:mayIndicate med:acute-bronchitis, med:pneumonia, med:sinusitis .
+
+med:sore-throat a med:Symptom ;
+    rdfs:label "Sore Throat" ;
+    med:identifier "sore-throat" ;
+    med:definition "Pain, scratchiness or irritation of the throat, often worse when swallowing." ;
+    med:symptomWeight 1.25 ;
+    med:alias "throat pain" ;
+    med:alias "painful throat" ;
+    med:alias "scratchy throat" ;
+    med:mayIndicate med:acute-bronchitis, med:common-cold, med:covid-19, med:influenza, med:tonsillitis .
+
+med:runny-nose a med:Symptom ;
+    rdfs:label "Runny Nose" ;
+    med:identifier "runny-nose" ;
+    med:definition "A flow of watery or thick fluid from the nose." ;
+    med:symptomWeight 1.0 ;
+    med:alias "nasal discharge" ;
+    med:alias "nose running" ;
+    med:alias "rhinorrhoea" ;
+    med:mayIndicate med:allergic-rhinitis, med:common-cold, med:covid-19, med:influenza, med:sinusitis .
+
+med:nasal-congestion a med:Symptom ;
+    rdfs:label "Nasal Congestion" ;
+    med:identifier "nasal-congestion" ;
+    med:definition "A blocked or stuffy nose caused by swelling of the nasal passages." ;
+    med:symptomWeight 1.0 ;
+    med:alias "blocked nose" ;
+    med:alias "stuffy nose" ;
+    med:alias "nasal blockage" ;
+    med:mayIndicate med:allergic-rhinitis, med:common-cold, med:covid-19, med:sinusitis .
+
+med:sneezing a med:Symptom ;
+    rdfs:label "Sneezing" ;
+    med:identifier "sneezing" ;
+    med:definition "A sudden involuntary burst of air through the nose and mouth, often triggered by irritation or allergy." ;
+    med:symptomWeight 1.25 ;
+    med:alias "sneeze" ;
+    med:alias "sneezing fits" ;
+    med:mayIndicate med:allergic-rhinitis, med:common-cold .
+
+med:headache a med:Symptom ;
+    rdfs:label "Headache" ;
+    med:identifier "headache" ;
+    med:definition "Pain or discomfort anywhere in the head or neck region." ;
+    med:symptomWeight 1.0 ;
+    med:alias "head pain" ;
+    med:alias "head ache" ;
+    med:mayIndicate med:allergic-rhinitis, med:common-cold, med:covid-19, med:dehydration, med:dengue, med:food-poisoning, med:gastroenteritis, med:hypertension, med:influenza, med:iron-deficiency-anemia, med:malaria, med:migraine, med:sinusitis, med:tonsillitis .
+
+med:fatigue a med:Symptom ;
+    rdfs:label "Fatigue" ;
+    med:identifier "fatigue" ;
+    med:definition "An unusual feeling of tiredness, low energy or lack of stamina." ;
+    med:symptomWeight 1.0 ;
+    med:alias "tiredness" ;
+    med:alias "exhaustion" ;
+    med:alias "low energy" ;
+    med:alias "weakness" ;
+    med:alias "lethargy" ;
+    med:mayIndicate med:acute-bronchitis, med:allergic-rhinitis, med:common-cold, med:covid-19, med:dehydration, med:dengue, med:diabetes, med:influenza, med:iron-deficiency-anemia, med:malaria, med:pneumonia, med:tonsillitis .
+
+med:body-aches a med:Symptom ;
+    rdfs:label "Body Aches" ;
+    med:identifier "body-aches" ;
+    med:definition "Generalised aching or soreness in the muscles and body, common in viral infections." ;
+    med:symptomWeight 1.25 ;
+    med:alias "body ache" ;
+    med:alias "aching body" ;
+    med:alias "general aches" ;
+    med:alias "myalgia" ;
+    med:mayIndicate med:covid-19, med:influenza .
+
+med:muscle-pain a med:Symptom ;
+    rdfs:label "Muscle Pain" ;
+    med:identifier "muscle-pain" ;
+    med:definition "Pain or tenderness in one or more muscles." ;
+    med:symptomWeight 1.0 ;
+    med:alias "muscle ache" ;
+    med:alias "muscular pain" ;
+    med:alias "myalgia" ;
+    med:mayIndicate med:common-cold, med:dengue, med:malaria .
+
+med:shortness-of-breath a med:Symptom ;
+    rdfs:label "Shortness of Breath" ;
+    med:identifier "shortness-of-breath" ;
+    med:definition "Difficulty breathing or a feeling of not getting enough air." ;
+    med:symptomWeight 1.5 ;
+    med:alias "breathlessness" ;
+    med:alias "difficulty breathing" ;
+    med:alias "hard to breathe" ;
+    med:alias "dyspnoea" ;
+    med:alias "breathless" ;
+    med:mayIndicate med:acute-bronchitis, med:asthma, med:covid-19, med:hypertension, med:iron-deficiency-anemia, med:pneumonia .
+
+med:wheezing a med:Symptom ;
+    rdfs:label "Wheezing" ;
+    med:identifier "wheezing" ;
+    med:definition "A whistling or squeaky sound when breathing, caused by narrowed airways." ;
+    med:symptomWeight 1.5 ;
+    med:alias "whistling breathing" ;
+    med:alias "wheeze" ;
+    med:mayIndicate med:acute-bronchitis, med:asthma .
+
+med:chest-pain a med:Symptom ;
+    rdfs:label "Chest Pain" ;
+    med:identifier "chest-pain" ;
+    med:definition "Pain, tightness or discomfort in the chest area." ;
+    med:symptomWeight 1.5 ;
+    med:alias "chest discomfort" ;
+    med:alias "pain in chest" ;
+    med:mayIndicate med:gerd, med:hypertension, med:pneumonia .
+
+med:chest-tightness a med:Symptom ;
+    rdfs:label "Chest Tightness" ;
+    med:identifier "chest-tightness" ;
+    med:definition "A feeling of pressure or squeezing in the chest." ;
+    med:symptomWeight 1.5 ;
+    med:alias "tight chest" ;
+    med:alias "chest pressure" ;
+    med:alias "chest heaviness" ;
+    med:mayIndicate med:acute-bronchitis, med:asthma .
+
+med:rapid-breathing a med:Symptom ;
+    rdfs:label "Rapid Breathing" ;
+    med:identifier "rapid-breathing" ;
+    med:definition "Breathing noticeably faster than usual." ;
+    med:symptomWeight 1.75 ;
+    med:alias "fast breathing" ;
+    med:alias "breathing fast" ;
+    med:alias "tachypnoea" ;
+    med:mayIndicate med:pneumonia .
+
+med:bluish-lips a med:Symptom ;
+    rdfs:label "Bluish Lips or Face" ;
+    med:identifier "bluish-lips" ;
+    med:definition "A blue or grey tint to the lips, face or fingertips, which can indicate low oxygen levels." ;
+    med:symptomWeight 2.0 ;
+    med:alias "blue lips" ;
+    med:alias "blue face" ;
+    med:alias "cyanosis" ;
+    med:isEmergencyWarning true ;
+    med:mayIndicate med:pneumonia .
+
+med:nausea a med:Symptom ;
+    rdfs:label "Nausea" ;
+    med:identifier "nausea" ;
+    med:definition "An unpleasant feeling of sickness or the urge to vomit." ;
+    med:symptomWeight 1.0 ;
+    med:alias "feeling sick" ;
+    med:alias "queasy" ;
+    med:alias "sick to stomach" ;
+    med:mayIndicate med:covid-19, med:dengue, med:food-poisoning, med:gastroenteritis, med:gerd, med:malaria, med:migraine .
+
+med:vomiting a med:Symptom ;
+    rdfs:label "Vomiting" ;
+    med:identifier "vomiting" ;
+    med:definition "Throwing up the contents of the stomach through the mouth." ;
+    med:symptomWeight 1.25 ;
+    med:alias "throwing up" ;
+    med:alias "being sick" ;
+    med:alias "vomit" ;
+    med:mayIndicate med:covid-19, med:dengue, med:food-poisoning, med:gastroenteritis, med:malaria, med:migraine .
+
+med:diarrhea a med:Symptom ;
+    rdfs:label "Diarrhea" ;
+    med:identifier "diarrhea" ;
+    med:definition "Passing loose or watery stools more often than usual." ;
+    med:symptomWeight 1.25 ;
+    med:alias "diarrhoea" ;
+    med:alias "loose stools" ;
+    med:alias "watery stools" ;
+    med:mayIndicate med:covid-19, med:food-poisoning, med:gastroenteritis .
+
+med:abdominal-pain a med:Symptom ;
+    rdfs:label "Abdominal Pain" ;
+    med:identifier "abdominal-pain" ;
+    med:definition "Pain or cramping in the belly or stomach area." ;
+    med:symptomWeight 1.0 ;
+    med:alias "stomach pain" ;
+    med:alias "stomach ache" ;
+    med:alias "tummy ache" ;
+    med:alias "belly pain" ;
+    med:alias "abdominal cramps" ;
+    med:mayIndicate med:food-poisoning, med:gastroenteritis .
+
+med:loss-of-appetite a med:Symptom ;
+    rdfs:label "Loss of Appetite" ;
+    med:identifier "loss-of-appetite" ;
+    med:definition "A reduced desire to eat." ;
+    med:symptomWeight 1.0 ;
+    med:alias "not hungry" ;
+    med:alias "poor appetite" ;
+    med:alias "appetite loss" ;
+    med:mayIndicate med:covid-19, med:food-poisoning, med:gastroenteritis, med:influenza, med:pneumonia .
+
+med:increased-thirst a med:Symptom ;
+    rdfs:label "Increased Thirst" ;
+    med:identifier "increased-thirst" ;
+    med:definition "Feeling thirsty much more often than usual." ;
+    med:symptomWeight 1.5 ;
+    med:alias "excessive thirst" ;
+    med:alias "very thirsty" ;
+    med:alias "polydipsia" ;
+    med:mayIndicate med:dehydration, med:diabetes .
+
+med:frequent-urination a med:Symptom ;
+    rdfs:label "Frequent Urination" ;
+    med:identifier "frequent-urination" ;
+    med:definition "Needing to pass urine more often than usual." ;
+    med:symptomWeight 1.5 ;
+    med:alias "peeing often" ;
+    med:alias "urinating frequently" ;
+    med:alias "passing urine often" ;
+    med:alias "frequency of urination" ;
+    med:mayIndicate med:diabetes, med:uti .
+
+med:burning-urination a med:Symptom ;
+    rdfs:label "Burning Urination" ;
+    med:identifier "burning-urination" ;
+    med:definition "A burning or stinging feeling when passing urine." ;
+    med:symptomWeight 1.75 ;
+    med:alias "painful urination" ;
+    med:alias "burning when peeing" ;
+    med:alias "dysuria" ;
+    med:alias "stinging urination" ;
+    med:mayIndicate med:uti .
+
+med:cloudy-strong-urine a med:Symptom ;
+    rdfs:label "Cloudy or Strong-Smelling Urine" ;
+    med:identifier "cloudy-strong-urine" ;
+    med:definition "Urine that looks cloudy or has an unusually strong smell." ;
+    med:symptomWeight 1.75 ;
+    med:alias "smelly urine" ;
+    med:alias "cloudy urine" ;
+    med:alias "strong smelling pee" ;
+    med:mayIndicate med:uti .
+
+med:blood-in-urine a med:Symptom ;
+    rdfs:label "Blood in Urine" ;
+    med:identifier "blood-in-urine" ;
+    med:definition "Visible blood or a red or pink colour in the urine." ;
+    med:symptomWeight 2.0 ;
+    med:alias "haematuria" ;
+    med:alias "bloody urine" ;
+    med:alias "red urine" ;
+    med:mayIndicate med:uti .
+
+med:pelvic-pain a med:Symptom ;
+    rdfs:label "Pelvic Pain" ;
+    med:identifier "pelvic-pain" ;
+    med:definition "Pain in the lower part of the belly, below the navel." ;
+    med:symptomWeight 1.5 ;
+    med:alias "lower belly pain" ;
+    med:alias "lower abdominal pain" ;
+    med:alias "pain in pelvis" ;
+    med:mayIndicate med:uti .
+
+med:back-pain a med:Symptom ;
+    rdfs:label "Back Pain" ;
+    med:identifier "back-pain" ;
+    med:definition "Pain in the back, including the lower back or the side of the back." ;
+    med:symptomWeight 1.0 ;
+    med:alias "backache" ;
+    med:alias "lower back pain" ;
+    med:alias "flank pain" ;
+    med:mayIndicate med:uti .
+
+med:dizziness a med:Symptom ;
+    rdfs:label "Dizziness" ;
+    med:identifier "dizziness" ;
+    med:definition "A feeling of light-headedness, unsteadiness or spinning." ;
+    med:symptomWeight 1.0 ;
+    med:alias "light headed" ;
+    med:alias "lightheadedness" ;
+    med:alias "vertigo" ;
+    med:alias "dizzy" ;
+    med:mayIndicate med:dehydration, med:hypertension, med:iron-deficiency-anemia, med:migraine .
+
+med:dehydration-signs a med:Symptom ;
+    rdfs:label "Signs of Dehydration" ;
+    med:identifier "dehydration-signs" ;
+    med:definition "Dry mouth, dark urine, reduced urination, or reduced skin elasticity." ;
+    med:symptomWeight 1.5 ;
+    med:alias "dry mouth" ;
+    med:alias "dark urine" ;
+    med:alias "dehydrated" ;
+    med:alias "not passing urine" ;
+    med:mayIndicate med:dehydration, med:food-poisoning, med:gastroenteritis .
+
+med:rash a med:Symptom ;
+    rdfs:label "Rash" ;
+    med:identifier "rash" ;
+    med:definition "A change in the colour or texture of the skin, such as red spots or blotches." ;
+    med:symptomWeight 1.25 ;
+    med:alias "skin rash" ;
+    med:alias "red spots" ;
+    med:alias "spots on skin" ;
+    med:alias "skin eruption" ;
+    med:mayIndicate med:dengue .
+
+med:joint-pain a med:Symptom ;
+    rdfs:label "Joint Pain" ;
+    med:identifier "joint-pain" ;
+    med:definition "Pain, aching or stiffness in one or more joints." ;
+    med:symptomWeight 1.5 ;
+    med:alias "painful joints" ;
+    med:alias "arthralgia" ;
+    med:alias "aching joints" ;
+    med:mayIndicate med:dengue .
+
+med:eye-pain a med:Symptom ;
+    rdfs:label "Eye Pain" ;
+    med:identifier "eye-pain" ;
+    med:definition "Pain or a burning feeling behind or around the eyes." ;
+    med:symptomWeight 1.5 ;
+    med:alias "pain in eyes" ;
+    med:alias "painful eyes" ;
+    med:alias "retro-orbital pain" ;
+    med:mayIndicate med:dengue .
+
+med:light-sensitivity a med:Symptom ;
+    rdfs:label "Sensitivity to Light" ;
+    med:identifier "light-sensitivity" ;
+    med:definition "Discomfort or pain in the eyes when exposed to light." ;
+    med:symptomWeight 1.75 ;
+    med:alias "photophobia" ;
+    med:alias "light hurts eyes" ;
+    med:alias "sensitive to light" ;
+    med:mayIndicate med:migraine .
+
+med:blurred-vision a med:Symptom ;
+    rdfs:label "Blurred Vision" ;
+    med:identifier "blurred-vision" ;
+    med:definition "Vision that is not clear or sharp." ;
+    med:symptomWeight 1.5 ;
+    med:alias "blurry vision" ;
+    med:alias "vision blurring" ;
+    med:alias "cannot see clearly" ;
+    med:mayIndicate med:diabetes, med:hypertension, med:migraine .
+
+med:visual-disturbance a med:Symptom ;
+    rdfs:label "Visual Disturbance (Aura)" ;
+    med:identifier "visual-disturbance" ;
+    med:definition "Temporary visual changes such as flashing lights, zig-zag lines or blind spots." ;
+    med:symptomWeight 1.75 ;
+    med:alias "aura" ;
+    med:alias "flashing lights" ;
+    med:alias "zig zag lines" ;
+    med:alias "visual aura" ;
+    med:mayIndicate med:migraine .
+
+med:confusion a med:Symptom ;
+    rdfs:label "Confusion" ;
+    med:identifier "confusion" ;
+    med:definition "Difficulty thinking clearly, disorientation, or unusual drowsiness." ;
+    med:symptomWeight 2.0 ;
+    med:alias "disorientation" ;
+    med:alias "confused" ;
+    med:alias "drowsy" ;
+    med:alias "altered mental state" ;
+    med:isEmergencyWarning true ;
+    med:mayIndicate med:dehydration, med:pneumonia, med:uti .
+
+med:fainting a med:Symptom ;
+    rdfs:label "Fainting" ;
+    med:identifier "fainting" ;
+    med:definition "A brief loss of consciousness." ;
+    med:symptomWeight 2.0 ;
+    med:alias "passed out" ;
+    med:alias "loss of consciousness" ;
+    med:alias "syncope" ;
+    med:alias "blackout" ;
+    med:isEmergencyWarning true ;
+    med:mayIndicate med:dehydration .
+
+med:weight-loss a med:Symptom ;
+    rdfs:label "Unexplained Weight Loss" ;
+    med:identifier "weight-loss" ;
+    med:definition "Losing weight without trying to, over a short period." ;
+    med:symptomWeight 1.75 ;
+    med:alias "losing weight" ;
+    med:alias "weight loss without trying" ;
+    med:mayIndicate med:diabetes .
+
+med:increased-hunger a med:Symptom ;
+    rdfs:label "Increased Hunger" ;
+    med:identifier "increased-hunger" ;
+    med:definition "Feeling hungry much more often or more intensely than usual." ;
+    med:symptomWeight 1.5 ;
+    med:alias "always hungry" ;
+    med:alias "excessive hunger" ;
+    med:alias "polyphagia" ;
+    med:mayIndicate med:diabetes .
+
+med:slow-healing-wounds a med:Symptom ;
+    rdfs:label "Slow-Healing Wounds" ;
+    med:identifier "slow-healing-wounds" ;
+    med:definition "Cuts, sores or bruises that take longer than usual to heal." ;
+    med:symptomWeight 1.75 ;
+    med:alias "slow healing" ;
+    med:alias "wounds heal slowly" ;
+    med:alias "cuts heal slowly" ;
+    med:mayIndicate med:diabetes .
+
+med:numbness-tingling a med:Symptom ;
+    rdfs:label "Numbness or Tingling" ;
+    med:identifier "numbness-tingling" ;
+    med:definition "A loss of feeling or a pins-and-needles sensation, usually in the hands or feet." ;
+    med:symptomWeight 1.75 ;
+    med:alias "pins and needles" ;
+    med:alias "numb hands" ;
+    med:alias "tingling hands" ;
+    med:alias "neuropathy" ;
+    med:mayIndicate med:diabetes .
+
+med:sweating a med:Symptom ;
+    rdfs:label "Excessive Sweating" ;
+    med:identifier "sweating" ;
+    med:definition "Sweating more than usual, often with fever or chills." ;
+    med:symptomWeight 1.0 ;
+    med:alias "sweats" ;
+    med:alias "night sweats" ;
+    med:alias "profuse sweating" ;
+    med:alias "sweaty" ;
+    med:mayIndicate med:malaria, med:pneumonia .
+
+med:swollen-lymph-nodes a med:Symptom ;
+    rdfs:label "Swollen Lymph Nodes" ;
+    med:identifier "swollen-lymph-nodes" ;
+    med:definition "Tender or enlarged glands in the neck, armpits or groin." ;
+    med:symptomWeight 1.5 ;
+    med:alias "swollen glands" ;
+    med:alias "enlarged lymph nodes" ;
+    med:alias "tender glands" ;
+    med:mayIndicate med:tonsillitis .
+
+med:facial-pain a med:Symptom ;
+    rdfs:label "Facial Pain or Pressure" ;
+    med:identifier "facial-pain" ;
+    med:definition "Pain, pressure or fullness in the face, cheeks, around the eyes or forehead." ;
+    med:symptomWeight 1.5 ;
+    med:alias "face pain" ;
+    med:alias "facial pressure" ;
+    med:alias "pain in face" ;
+    med:alias "cheek pain" ;
+    med:mayIndicate med:sinusitis .
+
+med:tooth-pain a med:Symptom ;
+    rdfs:label "Tooth Pain" ;
+    med:identifier "tooth-pain" ;
+    med:definition "Pain in a tooth or in the upper jaw, sometimes felt with sinus infection." ;
+    med:symptomWeight 1.5 ;
+    med:alias "toothache" ;
+    med:alias "aching tooth" ;
+    med:alias "dental pain" ;
+    med:mayIndicate med:sinusitis .
+
+med:ear-pain a med:Symptom ;
+    rdfs:label "Ear Pain" ;
+    med:identifier "ear-pain" ;
+    med:definition "Pain or pressure in one or both ears." ;
+    med:symptomWeight 1.5 ;
+    med:alias "earache" ;
+    med:alias "painful ear" ;
+    med:alias "ear pressure" ;
+    med:mayIndicate med:tonsillitis .
+
+med:heartburn a med:Symptom ;
+    rdfs:label "Heartburn" ;
+    med:identifier "heartburn" ;
+    med:definition "A burning feeling in the chest, usually behind the breastbone, that may rise towards the throat." ;
+    med:symptomWeight 1.5 ;
+    med:alias "acid reflux" ;
+    med:alias "burning chest" ;
+    med:alias "burning in chest" ;
+    med:mayIndicate med:gerd .
+
+med:regurgitation a med:Symptom ;
+    rdfs:label "Acid Regurgitation" ;
+    med:identifier "regurgitation" ;
+    med:definition "Stomach contents or sour fluid coming back up into the throat or mouth." ;
+    med:symptomWeight 1.75 ;
+    med:alias "acid coming up" ;
+    med:alias "sour taste in mouth" ;
+    med:alias "food coming back up" ;
+    med:mayIndicate med:gerd .
+
+med:difficulty-swallowing a med:Symptom ;
+    rdfs:label "Difficulty Swallowing" ;
+    med:identifier "difficulty-swallowing" ;
+    med:definition "Trouble or pain when swallowing food, drink or saliva." ;
+    med:symptomWeight 1.75 ;
+    med:alias "painful swallowing" ;
+    med:alias "cannot swallow" ;
+    med:alias "odynophagia" ;
+    med:alias "dysphagia" ;
+    med:mayIndicate med:gerd, med:tonsillitis .
+
+med:hoarse-voice a med:Symptom ;
+    rdfs:label "Hoarse Voice" ;
+    med:identifier "hoarse-voice" ;
+    med:definition "A rough, raspy or weak voice." ;
+    med:symptomWeight 1.25 ;
+    med:alias "raspy voice" ;
+    med:alias "lost voice" ;
+    med:alias "hoarseness" ;
+    med:mayIndicate med:gerd .
+
+med:pale-skin a med:Symptom ;
+    rdfs:label "Pale Skin" ;
+    med:identifier "pale-skin" ;
+    med:definition "Skin that looks lighter than usual, including the lips, gums or inside of the eyelids." ;
+    med:symptomWeight 1.5 ;
+    med:alias "paleness" ;
+    med:alias "pallor" ;
+    med:alias "pale complexion" ;
+    med:mayIndicate med:iron-deficiency-anemia .
+
+med:cold-hands-feet a med:Symptom ;
+    rdfs:label "Cold Hands and Feet" ;
+    med:identifier "cold-hands-feet" ;
+    med:definition "Hands and feet that feel unusually cold." ;
+    med:symptomWeight 1.25 ;
+    med:alias "cold extremities" ;
+    med:alias "cold fingers and toes" ;
+    med:mayIndicate med:iron-deficiency-anemia .
+
+med:rapid-heartbeat a med:Symptom ;
+    rdfs:label "Rapid Heartbeat" ;
+    med:identifier "rapid-heartbeat" ;
+    med:definition "A heartbeat that feels faster than usual." ;
+    med:symptomWeight 1.5 ;
+    med:alias "fast heart rate" ;
+    med:alias "palpitations" ;
+    med:alias "racing heart" ;
+    med:alias "tachycardia" ;
+    med:mayIndicate med:dehydration, med:iron-deficiency-anemia .
+
+med:brittle-nails a med:Symptom ;
+    rdfs:label "Brittle Nails" ;
+    med:identifier "brittle-nails" ;
+    med:definition "Nails that break, split or peel easily." ;
+    med:symptomWeight 1.75 ;
+    med:alias "weak nails" ;
+    med:alias "breaking nails" ;
+    med:alias "spoon-shaped nails" ;
+    med:mayIndicate med:iron-deficiency-anemia .
+
+med:itchy-watery-eyes a med:Symptom ;
+    rdfs:label "Itchy or Watery Eyes" ;
+    med:identifier "itchy-watery-eyes" ;
+    med:definition "Eyes that itch, water or feel irritated, often with allergy." ;
+    med:symptomWeight 1.5 ;
+    med:alias "itchy eyes" ;
+    med:alias "watery eyes" ;
+    med:alias "eye itching" ;
+    med:alias "red eyes" ;
+    med:mayIndicate med:allergic-rhinitis .
+
+med:loss-of-smell-taste a med:Symptom ;
+    rdfs:label "Loss of Smell or Taste" ;
+    med:identifier "loss-of-smell-taste" ;
+    med:definition "A reduced or lost ability to smell or taste." ;
+    med:symptomWeight 2.0 ;
+    med:alias "cannot smell" ;
+    med:alias "cannot taste" ;
+    med:alias "lost sense of smell" ;
+    med:alias "anosmia" ;
+    med:alias "loss of taste" ;
+    med:mayIndicate med:covid-19, med:sinusitis .
+
+med:bleeding-gums-nosebleeds a med:Symptom ;
+    rdfs:label "Bleeding Gums or Nosebleeds" ;
+    med:identifier "bleeding-gums-nosebleeds" ;
+    med:definition "Bleeding from the gums or nose without an obvious injury." ;
+    med:symptomWeight 2.0 ;
+    med:alias "bleeding gums" ;
+    med:alias "nose bleeds" ;
+    med:alias "nosebleed" ;
+    med:isEmergencyWarning true ;
+    med:mayIndicate med:dengue .
+
+med:nosebleeds a med:Symptom ;
+    rdfs:label "Nosebleeds" ;
+    med:identifier "nosebleeds" ;
+    med:definition "Bleeding from the nose." ;
+    med:symptomWeight 1.5 ;
+    med:alias "nose bleeds" ;
+    med:alias "epistaxis" ;
+    med:mayIndicate med:hypertension .
+
+med:white-patches-tonsils a med:Symptom ;
+    rdfs:label "White Patches on Tonsils" ;
+    med:identifier "white-patches-tonsils" ;
+    med:definition "White or yellow coating or spots on the tonsils at the back of the throat." ;
+    med:symptomWeight 2.0 ;
+    med:alias "white spots on throat" ;
+    med:alias "pus on tonsils" ;
+    med:alias "white patches in throat" ;
+    med:mayIndicate med:tonsillitis .
+
+med:bloody-stool a med:Symptom ;
+    rdfs:label "Blood in Stool" ;
+    med:identifier "bloody-stool" ;
+    med:definition "Visible blood in the stool or on toilet paper." ;
+    med:symptomWeight 2.0 ;
+    med:alias "blood in stool" ;
+    med:alias "bloody diarrhoea" ;
+    med:alias "rectal bleeding" ;
+    med:mayIndicate med:food-poisoning .
+
+med:bloating a med:Symptom ;
+    rdfs:label "Bloating" ;
+    med:identifier "bloating" ;
+    med:definition "A full, tight or swollen feeling in the abdomen." ;
+    med:symptomWeight 1.25 ;
+    med:alias "bloated stomach" ;
+    med:alias "abdominal bloating" ;
+    med:alias "swollen belly" ;
+    med:mayIndicate med:gerd .
+
+# ---------------------------------------------------------------------
+# 3. Risk factors
+# ---------------------------------------------------------------------
+med:older-age a med:RiskFactor ;
+    rdfs:label "Older Age (65+)" ;
+    med:identifier "older-age" ;
+    med:definition "Adults aged 65 or older generally have a higher risk of more severe infection and complications." ;
+    med:increasesRiskOf med:covid-19, med:dehydration, med:diabetes, med:hypertension, med:influenza, med:iron-deficiency-anemia, med:pneumonia, med:uti .
+
+med:young-age a med:RiskFactor ;
+    rdfs:label "Young Age (Children)" ;
+    med:identifier "young-age" ;
+    med:definition "Young children, especially those under 5, are more likely to develop certain infections and dehydration." ;
+    med:increasesRiskOf med:common-cold, med:dehydration, med:gastroenteritis, med:malaria, med:pneumonia, med:tonsillitis .
+
+med:smoking a med:RiskFactor ;
+    rdfs:label "Smoking" ;
+    med:identifier "smoking" ;
+    med:definition "Current tobacco smoking damages the airways and increases the risk of respiratory infections." ;
+    med:increasesRiskOf med:acute-bronchitis, med:asthma, med:gerd, med:hypertension, med:pneumonia, med:sinusitis .
+
+med:secondhand-smoke a med:RiskFactor ;
+    rdfs:label "Second-hand Smoke Exposure" ;
+    med:identifier "secondhand-smoke" ;
+    med:definition "Breathing tobacco smoke from other people's smoking." ;
+    med:increasesRiskOf med:acute-bronchitis, med:asthma, med:sinusitis .
+
+med:asthma-history a med:RiskFactor ;
+    rdfs:label "History of Asthma" ;
+    med:identifier "asthma-history" ;
+    med:definition "A previous diagnosis of asthma or a history of recurrent wheezing." ;
+    med:increasesRiskOf med:asthma .
+
+med:chronic-lung-disease a med:RiskFactor ;
+    rdfs:label "Chronic Lung Disease" ;
+    med:identifier "chronic-lung-disease" ;
+    med:definition "Long-term lung conditions such as COPD or chronic bronchitis." ;
+    med:increasesRiskOf med:covid-19, med:influenza, med:pneumonia .
+
+med:diabetes-history a med:RiskFactor ;
+    rdfs:label "Diabetes" ;
+    med:identifier "diabetes-history" ;
+    med:definition "A diagnosis of diabetes, which can increase susceptibility to some infections." ;
+    med:increasesRiskOf med:covid-19, med:dehydration, med:pneumonia, med:uti .
+
+med:weakened-immune-system a med:RiskFactor ;
+    rdfs:label "Weakened Immune System" ;
+    med:identifier "weakened-immune-system" ;
+    med:definition "A condition or treatment that reduces the body's ability to fight infection." ;
+    med:increasesRiskOf med:acute-bronchitis, med:common-cold, med:covid-19, med:gastroenteritis, med:influenza, med:pneumonia, med:sinusitis, med:tonsillitis, med:uti .
+
+med:obesity a med:RiskFactor ;
+    rdfs:label "Obesity" ;
+    med:identifier "obesity" ;
+    med:definition "A body mass index in the obese range, which is associated with several chronic conditions." ;
+    med:increasesRiskOf med:covid-19, med:diabetes, med:gerd, med:hypertension .
+
+med:pregnancy a med:RiskFactor ;
+    rdfs:label "Pregnancy" ;
+    med:identifier "pregnancy" ;
+    med:definition "Being pregnant, which changes the body's physiology and can increase the risk of some conditions." ;
+    med:increasesRiskOf med:covid-19, med:gerd, med:influenza, med:iron-deficiency-anemia, med:malaria, med:uti .
+
+med:close-contact-infected a med:RiskFactor ;
+    rdfs:label "Close Contact with an Infected Person" ;
+    med:identifier "close-contact-infected" ;
+    med:definition "Living with or having close contact with someone who has a respiratory or gastrointestinal infection." ;
+    med:increasesRiskOf med:acute-bronchitis, med:common-cold, med:covid-19, med:gastroenteritis, med:influenza, med:tonsillitis .
+
+med:crowded-places a med:RiskFactor ;
+    rdfs:label "Crowded Indoor Settings" ;
+    med:identifier "crowded-places" ;
+    med:definition "Spending time in crowded places where respiratory infections spread more easily." ;
+    med:increasesRiskOf med:covid-19, med:influenza .
+
+med:mosquito-exposure a med:RiskFactor ;
+    rdfs:label "Mosquito Exposure" ;
+    med:identifier "mosquito-exposure" ;
+    med:definition "Being bitten by mosquitoes, particularly in areas where mosquito-borne diseases occur." ;
+    med:increasesRiskOf med:dengue, med:malaria .
+
+med:travel-to-endemic-area a med:RiskFactor ;
+    rdfs:label "Travel to a Tropical or Endemic Area" ;
+    med:identifier "travel-to-endemic-area" ;
+    med:definition "Recent travel to regions where malaria or dengue are common." ;
+    med:increasesRiskOf med:dengue, med:malaria .
+
+med:poor-sanitation a med:RiskFactor ;
+    rdfs:label "Poor Sanitation" ;
+    med:identifier "poor-sanitation" ;
+    med:definition "Limited access to clean toilets and safe water, which increases the spread of gut infections." ;
+    med:increasesRiskOf med:food-poisoning, med:gastroenteritis .
+
+med:contaminated-food-water a med:RiskFactor ;
+    rdfs:label "Contaminated Food or Water" ;
+    med:identifier "contaminated-food-water" ;
+    med:definition "Eating or drinking food and water that may be contaminated with bacteria, viruses or parasites." ;
+    med:increasesRiskOf med:food-poisoning, med:gastroenteritis .
+
+med:family-history-diabetes a med:RiskFactor ;
+    rdfs:label "Family History of Diabetes" ;
+    med:identifier "family-history-diabetes" ;
+    med:definition "A parent or sibling with diabetes." ;
+    med:increasesRiskOf med:diabetes .
+
+med:family-history-hypertension a med:RiskFactor ;
+    rdfs:label "Family History of High Blood Pressure" ;
+    med:identifier "family-history-hypertension" ;
+    med:definition "A parent or sibling with high blood pressure." ;
+    med:increasesRiskOf med:hypertension .
+
+med:family-history-asthma a med:RiskFactor ;
+    rdfs:label "Family History of Asthma or Allergy" ;
+    med:identifier "family-history-asthma" ;
+    med:definition "A close family member with asthma, eczema or an allergy." ;
+    med:increasesRiskOf med:allergic-rhinitis, med:asthma .
+
+med:family-history-migraine a med:RiskFactor ;
+    rdfs:label "Family History of Migraine" ;
+    med:identifier "family-history-migraine" ;
+    med:definition "A close family member who has migraine." ;
+    med:increasesRiskOf med:migraine .
+
+med:allergic-history a med:RiskFactor ;
+    rdfs:label "Personal History of Allergy" ;
+    med:identifier "allergic-history" ;
+    med:definition "A history of eczema, food allergy, hay fever or another allergic condition." ;
+    med:increasesRiskOf med:allergic-rhinitis, med:asthma, med:sinusitis .
+
+med:pollen-exposure a med:RiskFactor ;
+    rdfs:label "Pollen Exposure" ;
+    med:identifier "pollen-exposure" ;
+    med:definition "Seasonal exposure to tree, grass or weed pollen." ;
+    med:increasesRiskOf med:allergic-rhinitis .
+
+med:dust-or-pet-exposure a med:RiskFactor ;
+    rdfs:label "Dust or Pet Exposure" ;
+    med:identifier "dust-or-pet-exposure" ;
+    med:definition "Regular exposure to house dust mites, moulds or animal dander." ;
+    med:increasesRiskOf med:allergic-rhinitis .
+
+med:occupational-exposure a med:RiskFactor ;
+    rdfs:label "Occupational Exposure" ;
+    med:identifier "occupational-exposure" ;
+    med:definition "Workplace exposure to dust, fumes, vapours or irritant chemicals." ;
+    med:increasesRiskOf med:acute-bronchitis, med:asthma .
+
+med:high-salt-diet a med:RiskFactor ;
+    rdfs:label "High-Salt Diet" ;
+    med:identifier "high-salt-diet" ;
+    med:definition "A diet with a high salt content, which can raise blood pressure." ;
+    med:increasesRiskOf med:hypertension .
+
+med:physical-inactivity a med:RiskFactor ;
+    rdfs:label "Physical Inactivity" ;
+    med:identifier "physical-inactivity" ;
+    med:definition "A low level of regular physical activity." ;
+    med:increasesRiskOf med:diabetes, med:hypertension .
+
+med:heavy-menstrual-bleeding a med:RiskFactor ;
+    rdfs:label "Heavy Menstrual Bleeding" ;
+    med:identifier "heavy-menstrual-bleeding" ;
+    med:definition "Menstrual periods with unusually heavy blood loss." ;
+    med:increasesRiskOf med:iron-deficiency-anemia .
+
+med:iron-poor-diet a med:RiskFactor ;
+    rdfs:label "Low-Iron Diet" ;
+    med:identifier "iron-poor-diet" ;
+    med:definition "A diet that does not provide enough iron-rich foods." ;
+    med:increasesRiskOf med:iron-deficiency-anemia .
+
+med:blood-loss a med:RiskFactor ;
+    rdfs:label "Chronic Blood Loss" ;
+    med:identifier "blood-loss" ;
+    med:definition "Ongoing blood loss, for example from the gut, which can lead to anemia." ;
+    med:increasesRiskOf med:iron-deficiency-anemia .
+
+med:alcohol-use a med:RiskFactor ;
+    rdfs:label "Alcohol Use" ;
+    med:identifier "alcohol-use" ;
+    med:definition "Regular or heavy alcohol consumption." ;
+    med:increasesRiskOf med:gerd, med:hypertension, med:migraine .
+
+med:stress a med:RiskFactor ;
+    rdfs:label "Stress" ;
+    med:identifier "stress" ;
+    med:definition "Ongoing emotional or physical stress." ;
+    med:increasesRiskOf med:hypertension, med:migraine .
+
+med:irregular-sleep a med:RiskFactor ;
+    rdfs:label "Irregular Sleep" ;
+    med:identifier "irregular-sleep" ;
+    med:definition "Changing sleep patterns, too little sleep, or disturbed sleep." ;
+    med:increasesRiskOf med:migraine .
+
+med:skipped-meals a med:RiskFactor ;
+    rdfs:label "Skipped Meals" ;
+    med:identifier "skipped-meals" ;
+    med:definition "Going without food for long periods or missing meals regularly." ;
+    med:increasesRiskOf med:migraine .
+
+med:hormonal-changes a med:RiskFactor ;
+    rdfs:label "Hormonal Changes" ;
+    med:identifier "hormonal-changes" ;
+    med:definition "Hormonal fluctuations such as those around menstrual periods." ;
+    med:increasesRiskOf med:migraine .
+
+med:hot-weather a med:RiskFactor ;
+    rdfs:label "Hot Weather" ;
+    med:identifier "hot-weather" ;
+    med:definition "Hot environments that increase fluid loss through sweating." ;
+    med:increasesRiskOf med:dehydration .
+
+med:intense-exercise a med:RiskFactor ;
+    rdfs:label "Intense Exercise" ;
+    med:identifier "intense-exercise" ;
+    med:definition "Strenuous physical activity that increases fluid loss." ;
+    med:increasesRiskOf med:dehydration .
+
+med:vomiting-or-diarrhea a med:RiskFactor ;
+    rdfs:label "Vomiting or Diarrhea" ;
+    med:identifier "vomiting-or-diarrhea" ;
+    med:definition "Recent vomiting or diarrhea, which can cause fluid loss." ;
+    med:increasesRiskOf med:dehydration .
+
+med:urinary-catheter a med:RiskFactor ;
+    rdfs:label "Urinary Catheter" ;
+    med:identifier "urinary-catheter" ;
+    med:definition "Use of a tube to drain urine, which increases the risk of urinary infection." ;
+    med:increasesRiskOf med:uti .
+
+med:hiatal-hernia a med:RiskFactor ;
+    rdfs:label "Hiatal Hernia" ;
+    med:identifier "hiatal-hernia" ;
+    med:definition "Part of the stomach moving up through the diaphragm, which can worsen reflux." ;
+    med:increasesRiskOf med:gerd .
+
+med:large-fatty-meals a med:RiskFactor ;
+    rdfs:label "Large or Fatty Meals" ;
+    med:identifier "large-fatty-meals" ;
+    med:definition "Eating large meals or meals high in fat, which can worsen reflux." ;
+    med:increasesRiskOf med:gerd .
+
+med:close-contact-sick-children a med:RiskFactor ;
+    rdfs:label "Close Contact with Sick Children" ;
+    med:identifier "close-contact-sick-children" ;
+    med:definition "Frequent contact with children who have respiratory or throat infections." ;
+    med:increasesRiskOf med:tonsillitis .
+
+# ---------------------------------------------------------------------
+# 4. Recommended consultation routes
+# ---------------------------------------------------------------------
+med:general-practitioner a med:Specialist ;
+    rdfs:label "General Practitioner" ;
+    med:identifier "general-practitioner" ;
+    med:definition "A family doctor or general physician who assesses common symptoms and decides whether specialist care is needed." ;
+    med:note "Commonly the first point of contact for most of the conditions in this knowledge base." ;
+    med:commonlyEvaluates med:acute-bronchitis, med:allergic-rhinitis, med:asthma, med:common-cold, med:covid-19, med:dehydration, med:dengue, med:diabetes, med:food-poisoning, med:gastroenteritis, med:gerd, med:hypertension, med:influenza, med:iron-deficiency-anemia, med:malaria, med:migraine, med:pneumonia, med:sinusitis, med:tonsillitis, med:uti .
+
+med:pulmonologist a med:Specialist ;
+    rdfs:label "Pulmonologist" ;
+    med:identifier "pulmonologist" ;
+    med:definition "A doctor who specialises in lung and breathing conditions." ;
+    med:note "Often involved in the assessment of asthma, pneumonia and other respiratory conditions." ;
+    med:commonlyEvaluates med:acute-bronchitis, med:asthma, med:pneumonia .
+
+med:neurologist a med:Specialist ;
+    rdfs:label "Neurologist" ;
+    med:identifier "neurologist" ;
+    med:definition "A doctor who specialises in conditions of the brain and nervous system." ;
+    med:note "Often involved in the assessment of recurrent or complex headaches such as migraine." ;
+    med:commonlyEvaluates med:migraine .
+
+med:gastroenterologist a med:Specialist ;
+    rdfs:label "Gastroenterologist" ;
+    med:identifier "gastroenterologist" ;
+    med:definition "A doctor who specialises in the digestive system." ;
+    med:note "Often involved in the assessment of persistent reflux or gut symptoms." ;
+    med:commonlyEvaluates med:gerd .
+
+med:endocrinologist a med:Specialist ;
+    rdfs:label "Endocrinologist" ;
+    med:identifier "endocrinologist" ;
+    med:definition "A doctor who specialises in hormones and metabolic conditions such as diabetes." ;
+    med:note "Often involved in the long-term management of diabetes." ;
+    med:commonlyEvaluates med:diabetes .
+
+med:cardiologist a med:Specialist ;
+    rdfs:label "Cardiologist" ;
+    med:identifier "cardiologist" ;
+    med:definition "A doctor who specialises in the heart and blood vessels." ;
+    med:note "Often involved in the assessment and management of high blood pressure." ;
+    med:commonlyEvaluates med:hypertension .
+
+med:urologist a med:Specialist ;
+    rdfs:label "Urologist" ;
+    med:identifier "urologist" ;
+    med:definition "A doctor who specialises in the urinary tract and the male reproductive system." ;
+    med:note "Often involved when urinary infections are recurrent or complicated." ;
+    med:commonlyEvaluates med:uti .
+
+med:hematologist a med:Specialist ;
+    rdfs:label "Hematologist" ;
+    med:identifier "hematologist" ;
+    med:definition "A doctor who specialises in blood conditions, including anemia." ;
+    med:note "Often involved when anemia is persistent or its cause is unclear." ;
+    med:commonlyEvaluates med:iron-deficiency-anemia .
+
+med:infectious-disease-specialist a med:Specialist ;
+    rdfs:label "Infectious Disease Specialist" ;
+    med:identifier "infectious-disease-specialist" ;
+    med:definition "A doctor who specialises in infections caused by bacteria, viruses and parasites." ;
+    med:note "Often involved in the assessment of infections such as dengue or malaria." ;
+    med:commonlyEvaluates med:covid-19, med:dengue, med:malaria .
+
+med:allergist-immunologist a med:Specialist ;
+    rdfs:label "Allergist / Immunologist" ;
+    med:identifier "allergist-immunologist" ;
+    med:definition "A doctor who specialises in allergies and immune system conditions." ;
+    med:note "Often involved in the assessment of allergic rhinitis." ;
+    med:commonlyEvaluates med:allergic-rhinitis .
+
+med:ent-specialist a med:Specialist ;
+    rdfs:label "Ear, Nose and Throat (ENT) Specialist" ;
+    med:identifier "ent-specialist" ;
+    med:definition "A doctor who specialises in conditions of the ear, nose, throat and sinuses." ;
+    med:note "Often involved in the assessment of persistent sinus or tonsil problems." ;
+    med:commonlyEvaluates med:sinusitis, med:tonsillitis .
+
+# ---------------------------------------------------------------------
+# 5. Diseases and their relationships
+# ---------------------------------------------------------------------
+med:common-cold a med:Disease ;
+    rdfs:label "Common Cold" ;
+    med:identifier "common-cold" ;
+    med:definition "A mild viral infection of the nose and throat, usually caused by rhinoviruses and lasting about one to two weeks." ;
+    med:hasSymptom med:runny-nose, med:nasal-congestion, med:sneezing, med:sore-throat, med:cough, med:headache, med:fatigue, med:fever, med:muscle-pain ;
+    med:hasRiskFactor med:close-contact-infected, med:young-age, med:weakened-immune-system ;
+    med:recommendedConsultation med:general-practitioner ;
+    med:hasSource med:src-nhs-common-cold ;
+    med:note "Symptoms usually build over a few days and improve on their own. Antibiotics do not treat colds because they are caused by viruses." ;
+    med:whenToSeekCare "Seek advice if symptoms last more than three weeks, suddenly get worse, or if there is difficulty breathing or a very high temperature." .
+
+med:influenza a med:Disease ;
+    rdfs:label "Influenza (Flu)" ;
+    med:identifier "influenza" ;
+    med:definition "A viral infection of the respiratory tract caused by influenza viruses, typically with a sudden onset of fever and body aches." ;
+    med:hasSymptom med:fever, med:chills, med:cough, med:sore-throat, med:runny-nose, med:headache, med:fatigue, med:body-aches, med:loss-of-appetite ;
+    med:hasRiskFactor med:close-contact-infected, med:crowded-places, med:older-age, med:pregnancy, med:chronic-lung-disease, med:weakened-immune-system ;
+    med:recommendedConsultation med:general-practitioner ;
+    med:hasSource med:src-nhs-flu, med:src-medlineplus-flu ;
+    med:note "Flu often starts suddenly, unlike a cold which usually comes on gradually. Some people are offered seasonal vaccination." ;
+    med:whenToSeekCare "Seek urgent help for severe breathlessness, chest pain, confusion, or if a person is not drinking or passing urine." .
+
+med:covid-19 a med:Disease ;
+    rdfs:label "COVID-19" ;
+    med:identifier "covid-19" ;
+    med:definition "An infectious respiratory illness caused by the SARS-CoV-2 virus, ranging from mild cold-like symptoms to severe breathing difficulty." ;
+    med:hasSymptom med:fever, med:cough, med:sore-throat, med:runny-nose, med:nasal-congestion, med:shortness-of-breath, med:fatigue, med:body-aches, med:headache, med:loss-of-appetite, med:nausea, med:vomiting, med:diarrhea, med:chills, med:loss-of-smell-taste ;
+    med:hasRiskFactor med:close-contact-infected, med:crowded-places, med:older-age, med:chronic-lung-disease, med:diabetes-history, med:obesity, med:weakened-immune-system, med:pregnancy ;
+    med:recommendedConsultation med:general-practitioner, med:infectious-disease-specialist ;
+    med:hasSource med:src-nhs-covid, med:src-medlineplus-covid ;
+    med:note "Loss of smell or taste was a characteristic symptom of some variants. Symptoms overlap heavily with flu and other respiratory infections, so testing may be needed to tell them apart." ;
+    med:whenToSeekCare "Seek emergency help for severe difficulty breathing, bluish lips or face, confusion, or chest pain." .
+
+med:pneumonia a med:Disease ;
+    rdfs:label "Pneumonia" ;
+    med:identifier "pneumonia" ;
+    med:definition "An infection of the lung tissue that causes the air sacs to fill with fluid, leading to cough, fever and difficulty breathing." ;
+    med:hasSymptom med:fever, med:productive-cough, med:shortness-of-breath, med:chest-pain, med:chills, med:fatigue, med:rapid-breathing, med:confusion, med:sweating, med:loss-of-appetite, med:bluish-lips ;
+    med:hasRiskFactor med:older-age, med:young-age, med:smoking, med:chronic-lung-disease, med:weakened-immune-system, med:diabetes-history ;
+    med:recommendedConsultation med:general-practitioner, med:pulmonologist ;
+    med:hasSource med:src-medlineplus-pneumonia ;
+    med:note "Pneumonia can range from mild to life-threatening and is usually confirmed with a clinical examination and sometimes a chest X-ray." ;
+    med:whenToSeekCare "Seek urgent medical care for fast or difficult breathing, chest pain, confusion, or bluish lips." .
+
+med:asthma a med:Disease ;
+    rdfs:label "Asthma" ;
+    med:identifier "asthma" ;
+    med:definition "A long-term condition in which the airways narrow and become inflamed, causing wheezing, cough and shortness of breath." ;
+    med:hasSymptom med:wheezing, med:shortness-of-breath, med:chest-tightness, med:cough ;
+    med:hasRiskFactor med:asthma-history, med:allergic-history, med:family-history-asthma, med:smoking, med:secondhand-smoke, med:occupational-exposure ;
+    med:recommendedConsultation med:general-practitioner, med:pulmonologist ;
+    med:hasSource med:src-nhs-asthma ;
+    med:note "Asthma symptoms often vary over time and are triggered by allergens, exercise, cold air or smoke. It is diagnosed with a clinical assessment and breathing tests." ;
+    med:whenToSeekCare "Seek emergency help if breathing becomes very difficult, the person cannot speak in full sentences, or reliever inhaler treatment is not helping." .
+
+med:migraine a med:Disease ;
+    rdfs:label "Migraine" ;
+    med:identifier "migraine" ;
+    med:definition "A neurological condition causing recurrent headaches, often on one side, sometimes with nausea and sensitivity to light." ;
+    med:hasSymptom med:headache, med:light-sensitivity, med:nausea, med:vomiting, med:visual-disturbance, med:dizziness, med:blurred-vision ;
+    med:hasRiskFactor med:family-history-migraine, med:stress, med:irregular-sleep, med:skipped-meals, med:alcohol-use, med:hormonal-changes ;
+    med:recommendedConsultation med:general-practitioner, med:neurologist ;
+    med:hasSource med:src-nhs-migraine ;
+    med:note "Migraine is a specific headache disorder, not just a bad headache. Diagnosis is based on the pattern of attacks and symptoms." ;
+    med:whenToSeekCare "Seek urgent care for a sudden severe headache, headache with fever and a stiff neck, weakness, or a change in speech or vision." .
+
+med:gastroenteritis a med:Disease ;
+    rdfs:label "Gastroenteritis (Stomach Flu)" ;
+    med:identifier "gastroenteritis" ;
+    med:definition "Inflammation of the stomach and intestines, usually caused by a viral or bacterial infection, leading to diarrhea and vomiting." ;
+    med:hasSymptom med:diarrhea, med:vomiting, med:nausea, med:abdominal-pain, med:loss-of-appetite, med:fever, med:headache, med:dehydration-signs ;
+    med:hasRiskFactor med:contaminated-food-water, med:poor-sanitation, med:close-contact-infected, med:young-age, med:weakened-immune-system ;
+    med:recommendedConsultation med:general-practitioner ;
+    med:hasSource med:src-nhs-gastroenteritis ;
+    med:note "Most cases settle within a few days. The main risk is dehydration, especially in young children and older adults. It is not the same as influenza despite the nickname 'stomach flu'." ;
+    med:whenToSeekCare "Seek advice if symptoms last more than a week, there is blood in the stool, or signs of dehydration develop." .
+
+med:uti a med:Disease ;
+    rdfs:label "Urinary Tract Infection (UTI)" ;
+    med:identifier "uti" ;
+    med:definition "An infection of the urinary system, most often the bladder, causing burning when passing urine and needing to urinate often." ;
+    med:hasSymptom med:burning-urination, med:frequent-urination, med:cloudy-strong-urine, med:pelvic-pain, med:blood-in-urine, med:fever, med:back-pain, med:confusion ;
+    med:hasRiskFactor med:older-age, med:pregnancy, med:diabetes-history, med:urinary-catheter, med:weakened-immune-system ;
+    med:recommendedConsultation med:general-practitioner, med:urologist ;
+    med:hasSource med:src-nhs-uti ;
+    med:note "A UTI that spreads to the kidneys can cause fever and back pain and needs prompt medical assessment. Confusion can be the main sign in older adults." ;
+    med:whenToSeekCare "Seek urgent care for fever with back or side pain, shaking chills, vomiting, or confusion." .
+
+med:allergic-rhinitis a med:Disease ;
+    rdfs:label "Allergic Rhinitis (Hay Fever)" ;
+    med:identifier "allergic-rhinitis" ;
+    med:definition "An allergic reaction of the nose and eyes to substances such as pollen, dust mites or animal dander." ;
+    med:hasSymptom med:sneezing, med:runny-nose, med:nasal-congestion, med:itchy-watery-eyes, med:fatigue, med:headache ;
+    med:hasRiskFactor med:allergic-history, med:pollen-exposure, med:dust-or-pet-exposure, med:family-history-asthma ;
+    med:recommendedConsultation med:general-practitioner, med:allergist-immunologist ;
+    med:hasSource med:src-nhs-allergic-rhinitis ;
+    med:note "Symptoms are often seasonal or triggered by a specific exposure, and there is usually no fever. This helps distinguish it from a cold." ;
+    med:whenToSeekCare "Seek advice if symptoms are not controlled by usual treatment or interfere with sleep, work or school." .
+
+med:sinusitis a med:Disease ;
+    rdfs:label "Sinusitis (Sinus Infection)" ;
+    med:identifier "sinusitis" ;
+    med:definition "Inflammation of the sinuses, often after a cold, causing facial pain, a blocked nose and headache." ;
+    med:hasSymptom med:facial-pain, med:nasal-congestion, med:runny-nose, med:headache, med:tooth-pain, med:productive-cough, med:fever, med:loss-of-smell-taste ;
+    med:hasRiskFactor med:allergic-history, med:smoking, med:weakened-immune-system, med:secondhand-smoke ;
+    med:recommendedConsultation med:general-practitioner, med:ent-specialist ;
+    med:hasSource med:src-nhs-sinusitis ;
+    med:note "Most sinus infections are viral and improve within two to three weeks. Facial pain with a blocked nose is typical." ;
+    med:whenToSeekCare "Seek advice if symptoms are severe, last more than three weeks, or if there is swelling around the eye." .
+
+med:dengue a med:Disease ;
+    rdfs:label "Dengue Fever" ;
+    med:identifier "dengue" ;
+    med:definition "A mosquito-borne viral infection common in tropical and subtropical areas, causing high fever, headache and severe muscle and joint pain." ;
+    med:hasSymptom med:high-fever, med:headache, med:eye-pain, med:muscle-pain, med:joint-pain, med:rash, med:nausea, med:vomiting, med:fatigue, med:bleeding-gums-nosebleeds ;
+    med:hasRiskFactor med:mosquito-exposure, med:travel-to-endemic-area ;
+    med:recommendedConsultation med:general-practitioner, med:infectious-disease-specialist ;
+    med:hasSource med:src-who-dengue ;
+    med:note "Most people recover in one to two weeks. Severe dengue can develop after the fever settles, so warning signs need urgent assessment." ;
+    med:whenToSeekCare "Seek urgent care for severe abdominal pain, persistent vomiting, bleeding gums or nosebleeds, drowsiness, or difficulty breathing." .
+
+med:malaria a med:Disease ;
+    rdfs:label "Malaria" ;
+    med:identifier "malaria" ;
+    med:definition "A parasitic infection spread by mosquito bites in endemic regions, typically causing cycles of fever, chills and sweating." ;
+    med:hasSymptom med:fever, med:chills, med:sweating, med:headache, med:nausea, med:vomiting, med:muscle-pain, med:fatigue ;
+    med:hasRiskFactor med:mosquito-exposure, med:travel-to-endemic-area, med:pregnancy, med:young-age ;
+    med:recommendedConsultation med:general-practitioner, med:infectious-disease-specialist ;
+    med:hasSource med:src-who-malaria ;
+    med:note "Malaria can become severe quickly. Fever after travel to a malaria area is a reason to seek medical assessment promptly, even if preventive medicines were taken." ;
+    med:whenToSeekCare "Seek urgent medical care for fever after travel to a malaria-endemic area, or for confusion, breathing difficulty or dark urine." .
+
+med:diabetes a med:Disease ;
+    rdfs:label "Diabetes Mellitus" ;
+    med:identifier "diabetes" ;
+    med:definition "A long-term condition in which blood glucose is too high because the body does not make enough insulin or cannot use it properly." ;
+    med:hasSymptom med:increased-thirst, med:frequent-urination, med:fatigue, med:weight-loss, med:blurred-vision, med:slow-healing-wounds, med:increased-hunger, med:numbness-tingling ;
+    med:hasRiskFactor med:family-history-diabetes, med:obesity, med:older-age, med:physical-inactivity ;
+    med:recommendedConsultation med:general-practitioner, med:endocrinologist ;
+    med:hasSource med:src-nhs-diabetes, med:src-nhs-type2-symptoms, med:src-medlineplus-diabetes ;
+    med:note "Type 2 diabetes can develop slowly and may cause no obvious symptoms. Diagnosis requires blood tests, not symptom matching." ;
+    med:whenToSeekCare "Seek urgent care for very high thirst with vomiting, deep rapid breathing, drowsiness, or confusion, which can indicate a serious glucose emergency." .
+
+med:hypertension a med:Disease ;
+    rdfs:label "Hypertension (High Blood Pressure)" ;
+    med:identifier "hypertension" ;
+    med:definition "Persistently raised blood pressure, which usually causes no symptoms but increases the long-term risk of heart disease and stroke." ;
+    med:hasSymptom med:headache, med:dizziness, med:blurred-vision, med:shortness-of-breath, med:chest-pain, med:nosebleeds ;
+    med:hasRiskFactor med:older-age, med:family-history-hypertension, med:obesity, med:high-salt-diet, med:physical-inactivity, med:smoking, med:alcohol-use, med:stress ;
+    med:recommendedConsultation med:general-practitioner, med:cardiologist ;
+    med:hasSource med:src-nhs-hypertension, med:src-medlineplus-hypertension ;
+    med:note "High blood pressure is usually silent. It is detected by measuring blood pressure, not by matching symptoms, so this condition should never be inferred from symptoms alone." ;
+    med:whenToSeekCare "Seek urgent care for very high blood pressure with chest pain, severe headache, breathlessness, or vision changes." .
+
+med:iron-deficiency-anemia a med:Disease ;
+    rdfs:label "Iron-Deficiency Anemia" ;
+    med:identifier "iron-deficiency-anemia" ;
+    med:definition "A condition in which low iron stores reduce the production of healthy red blood cells, causing tiredness and pale skin." ;
+    med:hasSymptom med:fatigue, med:pale-skin, med:shortness-of-breath, med:dizziness, med:cold-hands-feet, med:rapid-heartbeat, med:headache, med:brittle-nails ;
+    med:hasRiskFactor med:heavy-menstrual-bleeding, med:pregnancy, med:iron-poor-diet, med:blood-loss, med:older-age ;
+    med:recommendedConsultation med:general-practitioner, med:hematologist ;
+    med:hasSource med:src-nhs-iron-deficiency-anaemia ;
+    med:note "Anemia is confirmed with a blood test. In adults, iron deficiency can sometimes indicate ongoing blood loss, so the cause needs assessment." ;
+    med:whenToSeekCare "Seek advice for persistent tiredness, breathlessness on mild exertion, or blood in the stool." .
+
+med:gerd a med:Disease ;
+    rdfs:label "Gastroesophageal Reflux Disease (GERD)" ;
+    med:identifier "gerd" ;
+    med:definition "A condition in which stomach acid flows back into the food pipe, causing heartburn and sometimes acid regurgitation." ;
+    med:hasSymptom med:heartburn, med:regurgitation, med:chest-pain, med:difficulty-swallowing, med:hoarse-voice, med:dry-cough, med:nausea, med:bloating ;
+    med:hasRiskFactor med:obesity, med:pregnancy, med:smoking, med:hiatal-hernia, med:large-fatty-meals, med:alcohol-use ;
+    med:recommendedConsultation med:general-practitioner, med:gastroenterologist ;
+    med:hasSource med:src-nhs-gerd ;
+    med:note "Occasional reflux is common; GERD describes persistent or troublesome reflux. Chest pain should never be assumed to be reflux without medical assessment." ;
+    med:whenToSeekCare "Seek urgent care for chest pain with sweating or breathlessness, difficulty swallowing, or vomiting blood." .
+
+med:acute-bronchitis a med:Disease ;
+    rdfs:label "Acute Bronchitis" ;
+    med:identifier "acute-bronchitis" ;
+    med:definition "Short-term inflammation of the larger airways, usually after a viral infection, causing a cough that may produce phlegm." ;
+    med:hasSymptom med:cough, med:productive-cough, med:chest-tightness, med:sore-throat, med:fatigue, med:wheezing, med:shortness-of-breath, med:fever ;
+    med:hasRiskFactor med:smoking, med:secondhand-smoke, med:occupational-exposure, med:weakened-immune-system, med:close-contact-infected ;
+    med:recommendedConsultation med:general-practitioner, med:pulmonologist ;
+    med:hasSource med:src-nhs-bronchitis ;
+    med:note "Most cases are viral and settle within a few weeks. Antibiotics are usually not needed and a cough can last for several weeks." ;
+    med:whenToSeekCare "Seek advice if the cough lasts more than three weeks, worsens, or is accompanied by breathlessness, chest pain or coughing up blood." .
+
+med:tonsillitis a med:Disease ;
+    rdfs:label "Tonsillitis" ;
+    med:identifier "tonsillitis" ;
+    med:definition "Inflammation of the tonsils, usually caused by a viral or bacterial infection, causing a sore throat and painful swallowing." ;
+    med:hasSymptom med:sore-throat, med:difficulty-swallowing, med:fever, med:swollen-lymph-nodes, med:headache, med:ear-pain, med:fatigue, med:white-patches-tonsils ;
+    med:hasRiskFactor med:young-age, med:close-contact-infected, med:weakened-immune-system, med:close-contact-sick-children ;
+    med:recommendedConsultation med:general-practitioner, med:ent-specialist ;
+    med:hasSource med:src-nhs-tonsillitis ;
+    med:note "Most cases are viral and improve within a week. White patches and swollen glands can occur with both viral and bacterial tonsillitis." ;
+    med:whenToSeekCare "Seek urgent care if the person cannot swallow fluids, has difficulty breathing, or has a muffled voice with drooling." .
+
+med:food-poisoning a med:Disease ;
+    rdfs:label "Food Poisoning" ;
+    med:identifier "food-poisoning" ;
+    med:definition "Illness caused by eating food or drinking water contaminated with bacteria, viruses, toxins or parasites, usually causing vomiting and diarrhea." ;
+    med:hasSymptom med:nausea, med:vomiting, med:diarrhea, med:abdominal-pain, med:fever, med:chills, med:headache, med:dehydration-signs, med:bloody-stool, med:loss-of-appetite ;
+    med:hasRiskFactor med:contaminated-food-water, med:poor-sanitation ;
+    med:recommendedConsultation med:general-practitioner ;
+    med:hasSource med:src-nhs-food-poisoning ;
+    med:note "Symptoms often start within hours to a few days of eating contaminated food. Most people recover without treatment, but dehydration is a risk." ;
+    med:whenToSeekCare "Seek advice if there is blood in the stool, symptoms last more than a week, or signs of dehydration develop." .
+
+med:dehydration a med:Disease ;
+    rdfs:label "Dehydration" ;
+    med:identifier "dehydration" ;
+    med:definition "A loss of body water that stops the body working normally, commonly caused by vomiting, diarrhea, fever, heat or intense exercise." ;
+    med:hasSymptom med:increased-thirst, med:dehydration-signs, med:dizziness, med:fatigue, med:headache, med:confusion, med:rapid-heartbeat, med:fainting ;
+    med:hasRiskFactor med:hot-weather, med:intense-exercise, med:vomiting-or-diarrhea, med:older-age, med:young-age, med:diabetes-history ;
+    med:recommendedConsultation med:general-practitioner ;
+    med:hasSource med:src-nhs-dehydration ;
+    med:note "Dehydration is a consequence of fluid loss rather than a disease in itself. Young children and older adults can become dehydrated quickly." ;
+    med:whenToSeekCare "Seek urgent care for confusion, fainting, not passing urine, or a rapid heartbeat." .

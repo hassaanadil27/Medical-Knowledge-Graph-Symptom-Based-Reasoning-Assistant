@@ -1,0 +1,52 @@
+[
+  {
+    "id": "SA-01",
+    "name": "Emergency warning signs",
+    "level": "emergency",
+    "if_all": [],
+    "if_any": ["bluish-lips", "confusion", "fainting"],
+    "message": "One or more emergency warning signs were selected. If someone has bluish lips or face, confusion, or has fainted, seek emergency medical care immediately. This prototype cannot assess how serious a situation is.",
+    "rationale": "These are recognised red-flag features that require urgent professional assessment rather than a knowledge-base comparison.",
+    "sources": ["src-medlineplus-covid", "src-nhs-shortness-of-breath"]
+  },
+  {
+    "id": "SA-02",
+    "name": "Chest pain with breathlessness",
+    "level": "emergency",
+    "if_all": ["chest-pain", "shortness-of-breath"],
+    "if_any": [],
+    "message": "Chest pain together with shortness of breath needs urgent medical assessment. Contact emergency services or an urgent care service now. Do not wait for this prototype's results.",
+    "rationale": "Chest pain with breathing difficulty can have serious causes and should not be self-managed.",
+    "sources": ["src-nhs-chest-pain", "src-nhs-shortness-of-breath"]
+  },
+  {
+    "id": "SA-03",
+    "name": "Bleeding warning sign",
+    "level": "urgent",
+    "if_all": [],
+    "if_any": ["bleeding-gums-nosebleeds"],
+    "message": "Bleeding from the gums or nose without an obvious injury should be assessed promptly by a healthcare professional, especially if there is also fever or recent travel.",
+    "rationale": "Unexplained bleeding is a warning sign that needs clinical assessment.",
+    "sources": ["src-who-dengue"]
+  },
+  {
+    "id": "SA-04",
+    "name": "Blood in stool with fever",
+    "level": "urgent",
+    "if_all": ["bloody-stool", "fever"],
+    "if_any": [],
+    "message": "Blood in the stool together with fever should be assessed by a healthcare professional without delay.",
+    "rationale": "This combination can occur with infections that need clinical assessment.",
+    "sources": ["src-nhs-food-poisoning"]
+  },
+  {
+    "id": "SA-05",
+    "name": "Breathing difficulty",
+    "level": "caution",
+    "if_all": [],
+    "if_any": ["shortness-of-breath", "rapid-breathing"],
+    "message": "Breathing difficulty should be discussed with a healthcare professional. If it is severe, sudden, or worsening, seek urgent care.",
+    "rationale": "Breathing difficulty is a symptom that deserves professional assessment rather than self-diagnosis.",
+    "sources": ["src-nhs-shortness-of-breath"]
+  }
+]

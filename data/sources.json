@@ -1,0 +1,234 @@
+[
+  {
+    "id": "src-nhs-common-cold",
+    "name": "Common cold",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/common-cold/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, spread and general advice for the common cold."
+  },
+  {
+    "id": "src-nhs-flu",
+    "name": "Flu",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/flu/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, risk groups and general advice for influenza."
+  },
+  {
+    "id": "src-medlineplus-flu",
+    "name": "Flu",
+    "publisher": "MedlinePlus (US National Library of Medicine, NIH)",
+    "url": "https://medlineplus.gov/flu.html",
+    "accessed": "2026-11-18",
+    "supports": "Overview of influenza, its symptoms and transmission."
+  },
+  {
+    "id": "src-nhs-covid",
+    "name": "COVID-19",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/coronavirus-covid-19/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms and general guidance for COVID-19."
+  },
+  {
+    "id": "src-medlineplus-covid",
+    "name": "COVID-19 (Coronavirus Disease 2019)",
+    "publisher": "MedlinePlus (US National Library of Medicine, NIH)",
+    "url": "https://medlineplus.gov/covid19coronavirusdisease2019.html",
+    "accessed": "2026-11-18",
+    "supports": "Overview of COVID-19 and its symptoms."
+  },
+  {
+    "id": "src-medlineplus-pneumonia",
+    "name": "Pneumonia",
+    "publisher": "MedlinePlus (US National Library of Medicine, NIH)",
+    "url": "https://medlineplus.gov/pneumonia.html",
+    "accessed": "2026-11-18",
+    "supports": "Overview, symptoms and risk factors for pneumonia."
+  },
+  {
+    "id": "src-nhs-asthma",
+    "name": "Asthma",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/asthma/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, triggers and risk factors for asthma."
+  },
+  {
+    "id": "src-nhs-migraine",
+    "name": "Migraine",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/migraine/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, triggers and general advice for migraine."
+  },
+  {
+    "id": "src-nhs-gastroenteritis",
+    "name": "Diarrhoea and vomiting",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, causes and dehydration advice for gastroenteritis."
+  },
+  {
+    "id": "src-nhs-uti",
+    "name": "Urinary tract infections (UTIs)",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms and risk factors for urinary tract infection."
+  },
+  {
+    "id": "src-nhs-allergic-rhinitis",
+    "name": "Allergic rhinitis",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, triggers and treatment of allergic rhinitis (hay fever)."
+  },
+  {
+    "id": "src-nhs-sinusitis",
+    "name": "Sinusitis (sinus infection)",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms and risk factors for sinusitis."
+  },
+  {
+    "id": "src-who-dengue",
+    "name": "Dengue and severe dengue",
+    "publisher": "World Health Organization (WHO)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, warning signs, transmission and risk factors for dengue."
+  },
+  {
+    "id": "src-who-malaria",
+    "name": "Malaria",
+    "publisher": "World Health Organization (WHO)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, transmission and risk factors for malaria."
+  },
+  {
+    "id": "src-nhs-diabetes",
+    "name": "Diabetes",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/diabetes/",
+    "accessed": "2026-11-18",
+    "supports": "Overview of diabetes, its types and complications."
+  },
+  {
+    "id": "src-nhs-type2-symptoms",
+    "name": "Type 2 diabetes: symptoms",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/type-2-diabetes/symptoms/",
+    "accessed": "2026-11-18",
+    "supports": "Common symptoms of type 2 diabetes."
+  },
+  {
+    "id": "src-medlineplus-diabetes",
+    "name": "Diabetes",
+    "publisher": "MedlinePlus (US National Library of Medicine, NIH)",
+    "url": "https://medlineplus.gov/diabetes.html",
+    "accessed": "2026-11-18",
+    "supports": "Overview, symptoms and risk factors for diabetes."
+  },
+  {
+    "id": "src-nhs-hypertension",
+    "name": "High blood pressure (hypertension)",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+    "accessed": "2026-11-18",
+    "supports": "Overview, risk factors and the fact that high blood pressure often has no symptoms."
+  },
+  {
+    "id": "src-medlineplus-hypertension",
+    "name": "High Blood Pressure",
+    "publisher": "MedlinePlus (US National Library of Medicine, NIH)",
+    "url": "https://medlineplus.gov/highbloodpressure.html",
+    "accessed": "2026-11-18",
+    "supports": "Overview and risk factors for high blood pressure."
+  },
+  {
+    "id": "src-nhs-iron-deficiency-anaemia",
+    "name": "Iron deficiency anaemia",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, causes and risk factors for iron deficiency anemia."
+  },
+  {
+    "id": "src-nhs-gerd",
+    "name": "Heartburn and acid reflux",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms and triggers of acid reflux and GORD (GERD)."
+  },
+  {
+    "id": "src-nhs-bronchitis",
+    "name": "Bronchitis",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/bronchitis/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms and causes of acute bronchitis."
+  },
+  {
+    "id": "src-nhs-tonsillitis",
+    "name": "Tonsillitis",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/tonsillitis/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms and causes of tonsillitis."
+  },
+  {
+    "id": "src-nhs-food-poisoning",
+    "name": "Food poisoning",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/food-poisoning/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, causes and dehydration advice for food poisoning."
+  },
+  {
+    "id": "src-nhs-dehydration",
+    "name": "Dehydration",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/dehydration/",
+    "accessed": "2026-11-18",
+    "supports": "Symptoms, causes and risk factors for dehydration."
+  },
+  {
+    "id": "src-medlineplus-fever",
+    "name": "Fever",
+    "publisher": "MedlinePlus (US National Library of Medicine, NIH)",
+    "url": "https://medlineplus.gov/fever.html",
+    "accessed": "2026-11-18",
+    "supports": "General information about fever and when to seek care."
+  },
+  {
+    "id": "src-nhs-fever-adults",
+    "name": "High temperature (fever) in adults",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/fever-in-adults/",
+    "accessed": "2026-11-18",
+    "supports": "General information about fever in adults."
+  },
+  {
+    "id": "src-nhs-chest-pain",
+    "name": "Chest pain",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/chest-pain/",
+    "accessed": "2026-11-18",
+    "supports": "Urgent-care guidance for chest pain."
+  },
+  {
+    "id": "src-nhs-shortness-of-breath",
+    "name": "Shortness of breath",
+    "publisher": "NHS (UK National Health Service)",
+    "url": "https://www.nhs.uk/conditions/shortness-of-breath/",
+    "accessed": "2026-11-18",
+    "supports": "Urgent-care guidance for shortness of breath."
+  }
+]

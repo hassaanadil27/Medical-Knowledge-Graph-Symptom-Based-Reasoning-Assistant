@@ -1,0 +1,223 @@
+[
+  {
+    "id": "R-01",
+    "name": "Influenza — classic flu-like triad",
+    "conditions": ["fever", "cough", "body-aches"],
+    "min_conditions": 3,
+    "target": "influenza",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Fever with cough and general body aches is a commonly described flu-like pattern. Many other infections can cause the same combination, so this rule identifies a possible knowledge-base match only."
+  },
+  {
+    "id": "R-02",
+    "name": "Asthma — wheeze with breathlessness",
+    "conditions": ["wheezing", "shortness-of-breath"],
+    "min_conditions": 2,
+    "target": "asthma",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Wheezing together with shortness of breath reflects narrowed airways and is a recognised asthma pattern. The same symptoms can occur in other lung conditions."
+  },
+  {
+    "id": "R-03",
+    "name": "Urinary tract infection — urinary pair",
+    "conditions": ["burning-urination", "frequent-urination"],
+    "min_conditions": 2,
+    "target": "uti",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Burning when passing urine plus needing to urinate often is a typical lower urinary tract infection pattern."
+  },
+  {
+    "id": "R-04",
+    "name": "Common cold — nasal triad",
+    "conditions": ["runny-nose", "sneezing", "sore-throat"],
+    "min_conditions": 3,
+    "target": "common-cold",
+    "strength": "moderate",
+    "bonus": 0.12,
+    "rationale": "A runny nose, sneezing and sore throat without severe systemic symptoms is a typical cold pattern. Allergic rhinitis can look very similar."
+  },
+  {
+    "id": "R-05",
+    "name": "COVID-19 — fever with lost smell or taste",
+    "conditions": ["fever", "cough", "loss-of-smell-taste"],
+    "min_conditions": 3,
+    "target": "covid-19",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Fever and cough with a loss of smell or taste is a recognised COVID-19 pattern. Testing is needed to distinguish it from other respiratory infections."
+  },
+  {
+    "id": "R-06",
+    "name": "Pneumonia — febrile productive cough",
+    "conditions": ["fever", "productive-cough", "shortness-of-breath"],
+    "min_conditions": 3,
+    "target": "pneumonia",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Fever with a cough that produces phlegm and breathlessness is a pattern that warrants medical assessment for chest infection."
+  },
+  {
+    "id": "R-07",
+    "name": "Migraine — headache with light sensitivity",
+    "conditions": ["headache", "light-sensitivity", "nausea"],
+    "min_conditions": 3,
+    "target": "migraine",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Headache with sensitivity to light and nausea is a recognised migraine pattern. Sudden or unusual severe headache needs urgent assessment."
+  },
+  {
+    "id": "R-08",
+    "name": "Gastroenteritis — vomiting and diarrhea",
+    "conditions": ["diarrhea", "vomiting", "abdominal-pain"],
+    "min_conditions": 3,
+    "target": "gastroenteritis",
+    "strength": "moderate",
+    "bonus": 0.12,
+    "rationale": "Diarrhea with vomiting and abdominal cramps is a typical gut infection pattern. Food poisoning can produce the same picture."
+  },
+  {
+    "id": "R-09",
+    "name": "Allergic rhinitis — allergic nasal triad",
+    "conditions": ["sneezing", "runny-nose", "itchy-watery-eyes"],
+    "min_conditions": 3,
+    "target": "allergic-rhinitis",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Sneezing and a runny nose together with itchy, watery eyes strongly suggests an allergic rather than infectious cause."
+  },
+  {
+    "id": "R-10",
+    "name": "Sinusitis — facial pressure pattern",
+    "conditions": ["facial-pain", "nasal-congestion", "headache"],
+    "min_conditions": 3,
+    "target": "sinusitis",
+    "strength": "moderate",
+    "bonus": 0.12,
+    "rationale": "Facial pain or pressure with a blocked nose and headache is a typical sinusitis pattern, often following a cold."
+  },
+  {
+    "id": "R-11",
+    "name": "Dengue — fever with eye and joint pain",
+    "conditions": ["high-fever", "eye-pain", "joint-pain"],
+    "min_conditions": 3,
+    "target": "dengue",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "High fever with pain behind the eyes and joint pain is a recognised dengue pattern in areas where the disease occurs. Travel and mosquito exposure matter."
+  },
+  {
+    "id": "R-12",
+    "name": "Malaria — fever, chills and sweating",
+    "conditions": ["fever", "chills", "sweating"],
+    "min_conditions": 3,
+    "target": "malaria",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Cycles of fever, chills and sweating are a recognised malaria pattern. Recent travel to an endemic area is an important part of the picture."
+  },
+  {
+    "id": "R-13",
+    "name": "Diabetes — thirst, urination and weight loss",
+    "conditions": ["increased-thirst", "frequent-urination", "weight-loss"],
+    "min_conditions": 3,
+    "target": "diabetes",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Excessive thirst and urination with unexplained weight loss is a recognised diabetes pattern. Diagnosis requires blood tests."
+  },
+  {
+    "id": "R-14",
+    "name": "Hypertension — non-specific symptom cluster",
+    "conditions": ["headache", "dizziness", "blurred-vision"],
+    "min_conditions": 3,
+    "target": "hypertension",
+    "strength": "low",
+    "bonus": 0.05,
+    "rationale": "These symptoms are non-specific and high blood pressure usually causes none of them. This rule is included to show why weak rules should not be read as evidence of a condition.",
+    "caution": "Hypertension cannot be identified from symptoms. It is detected by measuring blood pressure."
+  },
+  {
+    "id": "R-15",
+    "name": "Iron-deficiency anemia — tiredness with pallor",
+    "conditions": ["fatigue", "pale-skin", "cold-hands-feet"],
+    "min_conditions": 3,
+    "target": "iron-deficiency-anemia",
+    "strength": "moderate",
+    "bonus": 0.12,
+    "rationale": "Tiredness with pale skin and cold hands and feet is a recognised anemia pattern. A blood test is needed to confirm anemia and find its cause."
+  },
+  {
+    "id": "R-16",
+    "name": "GERD — reflux pair",
+    "conditions": ["heartburn", "regurgitation"],
+    "min_conditions": 2,
+    "target": "gerd",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "Heartburn with sour fluid coming back into the throat is a typical reflux pattern."
+  },
+  {
+    "id": "R-17",
+    "name": "Acute bronchitis — chesty cough pattern",
+    "conditions": ["cough", "productive-cough", "chest-tightness"],
+    "min_conditions": 3,
+    "target": "acute-bronchitis",
+    "strength": "moderate",
+    "bonus": 0.12,
+    "rationale": "A productive cough with chest tightness after a respiratory infection is a typical acute bronchitis pattern."
+  },
+  {
+    "id": "R-18",
+    "name": "Tonsillitis — severe sore throat pattern",
+    "conditions": ["sore-throat", "difficulty-swallowing", "white-patches-tonsils"],
+    "min_conditions": 3,
+    "target": "tonsillitis",
+    "strength": "high",
+    "bonus": 0.15,
+    "rationale": "A sore throat with painful swallowing and white patches on the tonsils is a recognised tonsillitis pattern."
+  },
+  {
+    "id": "R-19",
+    "name": "Food poisoning — acute gut triad",
+    "conditions": ["nausea", "vomiting", "diarrhea"],
+    "min_conditions": 3,
+    "target": "food-poisoning",
+    "strength": "moderate",
+    "bonus": 0.12,
+    "rationale": "Nausea, vomiting and diarrhea starting after eating suspicious food is a typical food poisoning pattern. Gastroenteritis can look identical."
+  },
+  {
+    "id": "R-20",
+    "name": "Dehydration — thirst with dehydration signs",
+    "conditions": ["increased-thirst", "dehydration-signs", "dizziness"],
+    "min_conditions": 3,
+    "target": "dehydration",
+    "strength": "moderate",
+    "bonus": 0.12,
+    "rationale": "Thirst with dry mouth or dark urine and dizziness suggests fluid loss. Dehydration is a consequence of another cause, not a disease in itself."
+  },
+  {
+    "id": "R-21",
+    "name": "Common cold — flexible 2-of-3 nasal rule",
+    "conditions": ["nasal-congestion", "sore-throat", "sneezing"],
+    "min_conditions": 2,
+    "target": "common-cold",
+    "strength": "low",
+    "bonus": 0.08,
+    "rationale": "Any two of a blocked nose, sore throat and sneezing can occur in a cold. This flexible rule shows that rules may be satisfied partially, but two overlapping symptoms are weak evidence."
+  },
+  {
+    "id": "R-22",
+    "name": "COVID-19 — flexible respiratory rule",
+    "conditions": ["cough", "fatigue", "headache"],
+    "min_conditions": 2,
+    "target": "covid-19",
+    "strength": "low",
+    "bonus": 0.08,
+    "rationale": "Cough with tiredness or headache is a common but non-specific respiratory pattern seen in COVID-19 and many other infections. It is weak evidence on its own."
+  }
+]

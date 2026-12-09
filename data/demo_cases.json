@@ -1,0 +1,37 @@
+[
+  {
+    "id": "demo-flu",
+    "name": "Demo 1 — Flu-like symptoms",
+    "description": "Fever, cough, body aches and fatigue. A classic respiratory demo used in the presentation.",
+    "symptoms": ["fever", "cough", "body-aches", "fatigue"],
+    "risk_factors": []
+  },
+  {
+    "id": "demo-respiratory",
+    "name": "Demo 2 — Respiratory symptoms",
+    "description": "Wheezing and shortness of breath, used to demonstrate the asthma rule.",
+    "symptoms": ["wheezing", "shortness-of-breath"],
+    "risk_factors": []
+  },
+  {
+    "id": "demo-urinary",
+    "name": "Demo 3 — Urinary symptoms",
+    "description": "Burning urination and frequent urination, used to demonstrate the urinary tract infection rule.",
+    "symptoms": ["burning-urination", "frequent-urination"],
+    "risk_factors": []
+  },
+  {
+    "id": "demo-headache",
+    "name": "Demo 4 — Headache with light sensitivity",
+    "description": "Headache, sensitivity to light and nausea, used to demonstrate the migraine rule.",
+    "symptoms": ["headache", "light-sensitivity", "nausea"],
+    "risk_factors": []
+  },
+  {
+    "id": "demo-tropical",
+    "name": "Demo 5 — Fever after tropical travel",
+    "description": "High fever, eye pain, joint pain and rash with mosquito exposure, used to demonstrate the dengue rule and risk-factor matching.",
+    "symptoms": ["high-fever", "eye-pain", "joint-pain", "rash"],
+    "risk_factors": ["mosquito-exposure", "travel-to-endemic-area"]
+  }
+]

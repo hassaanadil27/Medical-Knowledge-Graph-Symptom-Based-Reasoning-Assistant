@@ -1,0 +1,68 @@
+[
+  {
+    "id": "general-practitioner",
+    "name": "General Practitioner",
+    "definition": "A family doctor or general physician who assesses common symptoms and decides whether specialist care is needed.",
+    "note": "Commonly the first point of contact for most of the conditions in this knowledge base."
+  },
+  {
+    "id": "pulmonologist",
+    "name": "Pulmonologist",
+    "definition": "A doctor who specialises in lung and breathing conditions.",
+    "note": "Often involved in the assessment of asthma, pneumonia and other respiratory conditions."
+  },
+  {
+    "id": "neurologist",
+    "name": "Neurologist",
+    "definition": "A doctor who specialises in conditions of the brain and nervous system.",
+    "note": "Often involved in the assessment of recurrent or complex headaches such as migraine."
+  },
+  {
+    "id": "gastroenterologist",
+    "name": "Gastroenterologist",
+    "definition": "A doctor who specialises in the digestive system.",
+    "note": "Often involved in the assessment of persistent reflux or gut symptoms."
+  },
+  {
+    "id": "endocrinologist",
+    "name": "Endocrinologist",
+    "definition": "A doctor who specialises in hormones and metabolic conditions such as diabetes.",
+    "note": "Often involved in the long-term management of diabetes."
+  },
+  {
+    "id": "cardiologist",
+    "name": "Cardiologist",
+    "definition": "A doctor who specialises in the heart and blood vessels.",
+    "note": "Often involved in the assessment and management of high blood pressure."
+  },
+  {
+    "id": "urologist",
+    "name": "Urologist",
+    "definition": "A doctor who specialises in the urinary tract and the male reproductive system.",
+    "note": "Often involved when urinary infections are recurrent or complicated."
+  },
+  {
+    "id": "hematologist",
+    "name": "Hematologist",
+    "definition": "A doctor who specialises in blood conditions, including anemia.",
+    "note": "Often involved when anemia is persistent or its cause is unclear."
+  },
+  {
+    "id": "infectious-disease-specialist",
+    "name": "Infectious Disease Specialist",
+    "definition": "A doctor who specialises in infections caused by bacteria, viruses and parasites.",
+    "note": "Often involved in the assessment of infections such as dengue or malaria."
+  },
+  {
+    "id": "allergist-immunologist",
+    "name": "Allergist / Immunologist",
+    "definition": "A doctor who specialises in allergies and immune system conditions.",
+    "note": "Often involved in the assessment of allergic rhinitis."
+  },
+  {
+    "id": "ent-specialist",
+    "name": "Ear, Nose and Throat (ENT) Specialist",
+    "definition": "A doctor who specialises in conditions of the ear, nose, throat and sinuses.",
+    "note": "Often involved in the assessment of persistent sinus or tonsil problems."
+  }
+]

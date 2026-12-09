@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational prototype that explores a medical knowledge graph and explains symptom-based condition matches with transparent rules and cited public medical sources.">
+  <meta name="theme-color" content="#0b4f57">
+  <title>Medical Knowledge Graph &amp; Symptom-Based Reasoning Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="8" r="4"></circle>
+          <circle cx="8" cy="28" r="4"></circle>
+          <circle cx="32" cy="28" r="4"></circle>
+          <circle cx="20" cy="21" r="3.4" class="brand-core"></circle>
+          <path d="M20 12v6M17.2 23.4 11 26.4M22.8 23.4 29 26.4"></path>
+        </svg>
+        <span class="brand-text">
+          <strong>Medical Knowledge Graph</strong>
+          <small>Symptom-Based Reasoning Assistant</small>
+        </span>
+        <span class="sr-only">— home</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Toggle navigation menu</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#analyze" data-route="analyze">Symptom Analysis</a>
+        <a href="#explorer" data-route="explorer">Graph Explorer</a>
+        <a href="#rules" data-route="rules">Reasoning Rules</a>
+        <a href="#sources" data-route="sources">Sources</a>
+        <a href="#about" data-route="about">Safety &amp; About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="prototype-banner" role="note">
+    <strong>⚠️ Educational Prototype — Not a Diagnostic Tool</strong>
+    <span>Not a diagnosis. Not a doctor. For learning and demonstration only.</span>
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================= HOME ============================= -->
+    <section class="view" id="view-home" data-view="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Group 3 · Knowledge Representation &amp; Reasoning Project</p>
+          <h1>Medical Knowledge Graph &amp; Symptom-Based Reasoning Assistant</h1>
+          <p class="lede">
+            Explore relationships between symptoms, diseases, risk factors, and medical
+            consultations using a transparent knowledge graph.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#analyze">Analyze symptoms</a>
+            <a class="btn btn-ghost" href="#explorer">Explore the knowledge graph</a>
+          </div>
+          <p class="hero-meta">Awais Khan · M Hassaan Adil · Course project demonstration</p>
+        </div>
+
+        <aside class="hero-card" aria-labelledby="hero-card-heading">
+          <span class="hero-card-icon" aria-hidden="true">🩺</span>
+          <h2 id="hero-card-heading">Educational Prototype — Not a Diagnostic Tool</h2>
+          <p>
+            This system provides educational information based on a structured knowledge base.
+            It does not provide a medical diagnosis or replace professional medical advice.
+          </p>
+          <ul class="check-list">
+            <li>Facts stored as RDF triples, with public sources</li>
+            <li>Matching produced by readable IF / THEN rules</li>
+            <li>Every result shows its facts, rule and provenance</li>
+            <li>No personal information is requested or stored</li>
+          </ul>
+        </aside>
+      </div>
+
+      <section class="section-block" aria-labelledby="stats-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Project dashboard</p>
+            <h2 id="stats-heading">What is inside the knowledge base</h2>
+          </div>
+          <p class="section-note">Counts are calculated from the loaded RDF graph at runtime.</p>
+        </div>
+        <div class="stats-grid" id="stats-grid" aria-live="polite">
+          <div class="stat-card skeleton"></div>
+          <div class="stat-card skeleton"></div>
+          <div class="stat-card skeleton"></div>
+          <div class="stat-card skeleton"></div>
+          <div class="stat-card skeleton"></div>
+          <div class="stat-card skeleton"></div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="demos-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Demonstration mode</p>
+            <h2 id="demos-heading">Prepared examples for the presentation</h2>
+          </div>
+          <p class="section-note">Each button fills the symptom picker and runs the analysis.</p>
+        </div>
+        <div class="demo-grid" id="demo-grid"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="how-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-heading">From medical sources to an explained result</h2>
+          </div>
+          <p class="section-note">No opaque model decides the outcome.</p>
+        </div>
+        <ol class="flow" id="how-it-works">
+          <li class="flow-step">
+            <span class="flow-num">1</span>
+            <h3>Sources</h3>
+            <p>Public medical sources (NHS, WHO, MedlinePlus) are recorded for every condition.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">2</span>
+            <h3>Knowledge graph</h3>
+            <p>Facts become RDF triples such as <code>Influenza → hasSymptom → Fever</code>.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">3</span>
+            <h3>Rules</h3>
+            <p>Named IF / THEN rules check recognised symptom patterns in the graph.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">4</span>
+            <h3>Matching</h3>
+            <p>Symptom overlap is scored and labelled strong, moderate or limited.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">5</span>
+            <h3>Explanation</h3>
+            <p>Each result shows its supported facts, rule, score breakdown and sources.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="callout-grid">
+        <div class="callout callout-warn">
+          <h3>If this were a real concern</h3>
+          <p>
+            Symptoms can have many causes, and this prototype cannot determine the cause of
+            symptoms or provide a diagnosis. Seek professional medical care for persistent,
+            severe, worsening, or concerning symptoms.
+          </p>
+          <p class="callout-strong">
+            If someone has severe difficulty breathing, severe chest pain, loss of
+            consciousness, or another medical emergency, seek emergency medical care immediately.
+          </p>
+        </div>
+        <div class="callout">
+          <h3>Privacy by design</h3>
+          <p>
+            This prototype does not ask for your name, phone number, email, address or medical
+            record number. Selected symptoms are processed temporarily to produce a result and
+            are not saved in a database.
+          </p>
+          <a class="text-link" href="#about">Read the safety and privacy notes →</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================ ANALYZE =========================== -->
+    <section class="view" id="view-analyze" data-view="analyze" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Step 1 of 2 · Symptom selection</p>
+        <h1>Symptom analysis</h1>
+        <p class="lede">
+          Select the symptoms that are explicitly present. The assistant compares them with the
+          symptoms recorded in the knowledge base and explains every match it produces.
+        </p>
+      </div>
+
+      <div class="analyze-layout">
+        <section class="card picker" aria-labelledby="picker-heading">
+          <div class="card-head">
+            <h2 id="picker-heading">Choose symptoms</h2>
+            <span class="pill" id="symptom-count-label">0 selected</span>
+          </div>
+
+          <label class="field-label" for="symptom-search">Search symptoms</label>
+          <div class="search-wrap">
+            <input
+              id="symptom-search"
+              type="search"
+              placeholder="e.g. fever, cough, burning urination"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="symptom-suggestions"
+              aria-autocomplete="list"
+              aria-describedby="symptom-search-hint">
+            <ul id="symptom-suggestions" class="suggestions" role="listbox" aria-label="Matching symptoms" hidden></ul>
+          </div>
+          <p class="hint" id="symptom-search-hint">
+            Type to search by name or common wording. Use ↑ ↓ to move through suggestions and
+            Enter to add one.
+          </p>
+
+          <h3 class="sub-heading">Common symptoms</h3>
+          <div class="chip-row" id="quick-symptoms"></div>
+
+          <details class="risk-panel" id="risk-panel">
+            <summary>Add risk factors (optional)</summary>
+            <p class="hint">
+              Risk factors describe associations in populations. They are not symptoms, they
+              never establish a condition, and they only add a small labelled bonus to a match.
+            </p>
+            <div class="check-grid" id="risk-factor-list"></div>
+          </details>
+
+          <div class="picker-actions">
+            <button class="btn btn-primary" id="analyze-btn" type="button">Analyze symptoms</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button">Clear selection</button>
+          </div>
+          <p class="form-error" id="picker-error" role="alert" hidden></p>
+        </section>
+
+        <aside class="card selection" aria-labelledby="selection-heading">
+          <div class="card-head">
+            <h2 id="selection-heading">Selected</h2>
+            <button class="text-button" id="remove-all-btn" type="button">Remove all</button>
+          </div>
+          <div class="chip-row" id="selected-symptoms" aria-live="polite"></div>
+          <p class="empty-state" id="selection-empty">No symptoms selected yet.</p>
+
+          <hr class="divider">
+
+          <h3 class="sub-heading">Risk factors</h3>
+          <div class="chip-row chip-row-sm" id="selected-risk"></div>
+          <p class="empty-state" id="risk-empty">None selected.</p>
+
+          <div class="notice notice-emergency">
+            <strong>Emergency symptoms</strong>
+            <p>
+              If someone has severe difficulty breathing, severe chest pain, loss of
+              consciousness, or another medical emergency, seek emergency medical care
+              immediately. This prototype cannot assess an emergency.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="results" id="results-section" aria-labelledby="results-heading" hidden>
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Step 2 of 2 · Knowledge-base comparison</p>
+            <h2 id="results-heading">Results</h2>
+          </div>
+          <p class="muted" id="results-timestamp"></p>
+        </div>
+        <div id="results-body" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- ============================ EXPLORER ========================== -->
+    <section class="view" id="view-explorer" data-view="explorer" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Knowledge graph explorer</p>
+        <h1>Explore the graph</h1>
+        <p class="lede">
+          Search an entity, follow its relationships and inspect the raw triples behind every
+          connection. The graph is loaded directly from the RDF file.
+        </p>
+      </div>
+
+      <div class="explorer-layout">
+        <aside class="card explorer-list" aria-labelledby="explore-list-heading">
+          <h2 id="explore-list-heading" class="sr-only">Knowledge-base search</h2>
+          <label class="field-label" for="explorer-search">Search the knowledge base</label>
+          <input id="explorer-search" type="search" placeholder="Condition, symptom, risk factor…" autocomplete="off">
+          <div class="tab-row" id="explorer-filters" role="group" aria-label="Filter by entity type">
+            <button type="button" class="tab is-active" data-type="all">All</button>
+            <button type="button" class="tab" data-type="disease">Conditions</button>
+            <button type="button" class="tab" data-type="symptom">Symptoms</button>
+            <button type="button" class="tab" data-type="riskFactor">Risks</button>
+            <button type="button" class="tab" data-type="specialist">Specialists</button>
+          </div>
+          <ul class="entity-list" id="explorer-results" aria-live="polite"></ul>
+        </aside>
+
+        <section class="card graph-card" aria-labelledby="graph-heading">
+          <div class="card-head">
+            <h2 id="graph-heading">Relationship graph</h2>
+            <div class="graph-toolbar">
+              <label class="sr-only" for="graph-view">Graph scope</label>
+              <select id="graph-view">
+                <option value="overview">Conditions &amp; symptoms</option>
+                <option value="full">Full graph</option>
+              </select>
+              <button class="btn btn-small btn-ghost" id="graph-fit" type="button">Fit</button>
+              <button class="btn btn-small btn-ghost" id="graph-reset" type="button">Reset</button>
+            </div>
+          </div>
+          <p class="hint" id="graph-hint">
+            Click a node to read its details. Double-click a node to centre the graph on it.
+            Showing: conditions and symptoms.
+          </p>
+          <div id="cy" class="cy" role="application" aria-label="Interactive knowledge graph. Use the entity list for keyboard navigation."></div>
+          <ul class="legend" aria-label="Graph legend">
+            <li><span class="legend-dot dot-disease"></span>Condition</li>
+            <li><span class="legend-dot dot-symptom"></span>Symptom</li>
+            <li><span class="legend-dot dot-risk"></span>Risk factor</li>
+            <li><span class="legend-dot dot-specialist"></span>Specialist</li>
+          </ul>
+        </section>
+
+        <aside class="card detail-panel" aria-labelledby="detail-heading">
+          <h2 id="detail-heading">Entity details</h2>
+          <div id="detail-body">
+            <p class="empty-state">Select a node or a search result to see its relationships.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="card tool-card" aria-labelledby="triple-heading">
+        <div class="card-head">
+          <h2 id="triple-heading">Triple query</h2>
+          <span class="pill">Subject · Relationship · Object</span>
+        </div>
+        <p class="hint">
+          Leave a field empty or use <code>?</code> to mean “any”. Names and ids are both accepted.
+        </p>
+        <form class="triple-form" id="triple-form">
+          <div class="field">
+            <label for="triple-subject">Subject</label>
+            <input id="triple-subject" list="entity-options" placeholder="e.g. Influenza or ?" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="triple-predicate">Relationship</label>
+            <select id="triple-predicate">
+              <option value="">any</option>
+              <option>hasSymptom</option>
+              <option>mayIndicate</option>
+              <option>hasRiskFactor</option>
+              <option>increasesRiskOf</option>
+              <option>recommendedConsultation</option>
+              <option>commonlyEvaluates</option>
+              <option>hasSource</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="triple-object">Object</label>
+            <input id="triple-object" list="entity-options" placeholder="e.g. Fever or ?" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" type="submit">Run query</button>
+        </form>
+        <datalist id="entity-options"></datalist>
+        <div id="triple-output" class="table-wrap" aria-live="polite"></div>
+      </section>
+
+      <section class="card tool-card" aria-labelledby="nlq-heading">
+        <div class="card-head">
+          <h2 id="nlq-heading">Ask a question</h2>
+          <span class="pill">Rule-based parser · no LLM</span>
+        </div>
+        <p class="hint">
+          Questions are converted into structured knowledge-graph queries by deterministic
+          keyword rules. The graph remains the only source of answers.
+        </p>
+        <form class="nlq-form" id="nlq-form">
+          <label class="sr-only" for="nlq-input">Your question about the knowledge base</label>
+          <input id="nlq-input" type="text" maxlength="400" placeholder="Which conditions are associated with fever and cough?" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Ask</button>
+        </form>
+        <div class="suggestion-row" id="nlq-suggestions"></div>
+        <div id="nlq-output" aria-live="polite"></div>
+      </section>
+
+      <details class="card tool-card" id="sparql-panel">
+        <summary>Advanced · SPARQL query (read-only)</summary>
+        <p class="hint">
+          The same RDF graph can be queried with SPARQL. Prefixes <code>med:</code>,
+          <code>rdfs:</code> and <code>owl:</code> are added automatically. Only SELECT and ASK
+          are allowed. Results show local entity ids (for example <code>influenza</code>); the
+          graph itself stores them as <code>med:</code> URIs.
+        </p>
+        <form class="sparql-form" id="sparql-form">
+          <label class="sr-only" for="sparql-input">SPARQL query</label>
+          <textarea id="sparql-input" rows="7" spellcheck="false">SELECT ?disease ?symptom
+WHERE {
+  ?disease a med:Disease ;
+           med:hasSymptom ?symptom .
+}
+ORDER BY ?disease
+LIMIT 20</textarea>
+          <button class="btn btn-primary" type="submit">Run SPARQL</button>
+        </form>
+        <div id="sparql-output" class="table-wrap" aria-live="polite"></div>
+      </details>
+    </section>
+
+    <!-- ============================= RULES ============================ -->
+    <section class="view" id="view-rules" data-view="rules" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Transparency</p>
+        <h1>Reasoning rules</h1>
+        <p class="lede">
+          Every rule is stored in <code>data/rules.json</code>, separate from the frontend and
+          the reasoning code. A rule checks whether a pattern of symptoms was reported; it never
+          states that a person has a condition.
+        </p>
+      </div>
+
+      <div class="rules-toolbar">
+        <div class="tab-row" id="rule-filters" role="group" aria-label="Filter rules by strength">
+          <button type="button" class="tab is-active" data-strength="all">All rules</button>
+          <button type="button" class="tab" data-strength="high">High strength</button>
+          <button type="button" class="tab" data-strength="moderate">Moderate</button>
+          <button type="button" class="tab" data-strength="low">Low / teaching</button>
+        </div>
+        <p class="muted" id="rule-count"></p>
+      </div>
+      <h2 class="sr-only" id="rules-grid-heading">All reasoning rules</h2>
+      <div class="rule-grid" id="rules-list" aria-labelledby="rules-grid-heading"></div>
+
+      <section class="section-block" aria-labelledby="safety-rules-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Safety layer</p>
+            <h2 id="safety-rules-heading">Emergency and urgency advisories</h2>
+          </div>
+          <p class="section-note">
+            These rules never diagnose. They show a general safety message when red-flag
+            symptoms are selected.
+          </p>
+        </div>
+        <div class="safety-rule-list" id="safety-rules-list"></div>
+      </section>
+    </section>
+
+    <!-- ============================ SOURCES =========================== -->
+    <section class="view" id="view-sources" data-view="sources" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Provenance</p>
+        <h1>Medical sources</h1>
+        <p class="lede">
+          Every condition in the knowledge graph links to the public medical sources that
+          support its relationships. Sources are stored as entities in the graph
+          (<code>Disease → hasSource → Source</code>) and can be opened from the original
+          publisher.
+        </p>
+      </div>
+
+      <div class="notice notice-info">
+        <strong>How to read this page</strong>
+        <p>
+          The links below are official NHS, WHO, MedlinePlus (NIH) and related public health
+          pages. Facts were mapped by the project authors from these pages; the prototype is not
+          endorsed by these organisations. Access dates are recorded in the knowledge graph.
+        </p>
+      </div>
+
+      <div class="sources-summary" id="sources-summary"></div>
+      <h2 class="sr-only" id="sources-grid-heading">All public medical sources</h2>
+      <div class="source-grid" id="sources-list" aria-labelledby="sources-grid-heading"></div>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Data quality</p>
+            <h2>How the knowledge base is kept consistent</h2>
+          </div>
+        </div>
+        <div class="callout-grid">
+          <div class="callout">
+            <h3>Automated validation</h3>
+            <p>
+              <code>python validate_knowledge_base.py</code> checks that every disease has
+              symptoms and sources, that relationships point to real entities, that rules
+              reference real symptoms, that there are no duplicate triples or duplicate ids, and
+              that all source URLs are reachable.
+            </p>
+          </div>
+          <div class="callout">
+            <h3>Generated, not hand-edited</h3>
+            <p>
+              The Turtle file is generated from the JSON data by
+              <code>python scripts/build_kg.py</code>. This prevents drift between the displayed
+              data and the graph, and the build stops if the Turtle cannot be re-parsed.
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================= ABOUT ============================ -->
+    <section class="view" id="view-about" data-view="about" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Responsible use</p>
+        <h1>Safety, privacy and scope</h1>
+        <p class="lede">
+          This page states clearly what the prototype does, what it does not do, and why its
+          results must never be treated as medical advice.
+        </p>
+      </div>
+
+      <div class="notice notice-emergency notice-large">
+        <strong>Educational Prototype — Not a Diagnostic Tool</strong>
+        <p>
+          This system provides educational information based on a structured knowledge base. It
+          does not provide a medical diagnosis or replace professional medical advice. Users
+          should consult a qualified healthcare professional for medical concerns.
+        </p>
+        <p class="callout-strong">
+          If someone has severe difficulty breathing, severe chest pain, loss of consciousness,
+          or another medical emergency, seek emergency medical care immediately.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <section class="card">
+          <h2>What the system does</h2>
+          <ul class="check-list">
+            <li>Stores source-supported medical relationships as RDF triples</li>
+            <li>Compares selected symptoms with recorded symptom profiles</li>
+            <li>Applies named IF / THEN rules and shows which one fired</li>
+            <li>Ranks conditions by a transparent knowledge-base overlap score</li>
+            <li>Shows the facts, rule, score breakdown and sources behind each result</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>What the system does not do</h2>
+          <ul class="cross-list">
+            <li>It does not diagnose a person or confirm that a condition is present</li>
+            <li>It does not prescribe or recommend medication</li>
+            <li>It does not use laboratory tests, examinations or a full medical history</li>
+            <li>It does not replace a doctor, nurse or emergency service</li>
+            <li>It does not learn from users or send symptom data to an AI service</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Architecture</p>
+            <h2>Medical facts → knowledge graph → rules → explained results</h2>
+          </div>
+        </div>
+        <div class="architecture">
+          <div class="arch-node"><strong>Public medical sources</strong><span>NHS · WHO · MedlinePlus</span></div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node"><strong>RDF knowledge graph</strong><span>Turtle file · RDFLib · 1,700+ statements</span></div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node"><strong>Rule-based reasoning engine</strong><span>Python · named IF / THEN rules</span></div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node"><strong>Query &amp; explanation services</strong><span>matching · provenance · plain-language explanation</span></div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node arch-node-accent"><strong>REST API &amp; web interface</strong><span>FastAPI · HTML / CSS / JavaScript · Cytoscape.js</span></div>
+        </div>
+        <p class="arch-note">
+          The optional natural-language box is a deterministic keyword parser, not a generative
+          model. It cannot add facts or override the knowledge graph.
+        </p>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <h2>Privacy</h2>
+          <p>
+            The prototype does not need your name, phone number, email, address or medical record
+            number, and it does not ask for them. Symptom selections are sent to the local backend
+            in memory, used once to compute a response, and are not written to a database or an
+            application log. Closing the page clears the selection.
+          </p>
+          <p class="muted">
+            If you deploy this project on a public server, the normal web-server access logs of
+            your hosting provider would still apply; the application itself adds no tracking,
+            cookies or analytics.
+          </p>
+        </section>
+        <section class="card">
+          <h2>Source-supported facts vs. generated reasoning</h2>
+          <p>
+            <strong>Source-supported fact:</strong> a relationship stored in the knowledge graph,
+            such as <code>Asthma → hasSymptom → Wheezing</code>. These are listed with the public
+            medical sources for the condition.
+          </p>
+          <p>
+            <strong>System-generated reasoning:</strong> the ranking, match level and rule
+            outcome produced by comparing your selection with the graph. A result is a
+            demonstration of reasoning, not a medical conclusion.
+          </p>
+        </section>
+      </div>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Honest limitations</p>
+            <h2>What this prototype cannot know</h2>
+          </div>
+        </div>
+        <ul class="limitation-list">
+          <li><strong>Limited knowledge base.</strong> Twenty common conditions and their typical symptoms cannot represent the full range of medicine.</li>
+          <li><strong>Simplified rules.</strong> The rules check symptom patterns only; they do not model severity, duration, age or clinical context.</li>
+          <li><strong>Symptom overlap.</strong> Many conditions share symptoms, so several conditions can match the same selection.</li>
+          <li><strong>No examination or tests.</strong> A real assessment may involve a physical examination, laboratory tests and imaging.</li>
+          <li><strong>No patient history.</strong> Only the selected symptoms and optional risk factors are considered.</li>
+          <li><strong>Missing information is not negative information.</strong> A symptom that was not selected is not evidence that it is absent.</li>
+          <li><strong>No diagnosis.</strong> The output is an educational knowledge-base comparison, not a medical conclusion.</li>
+          <li><strong>No clinical validation.</strong> The prototype has not been reviewed by clinicians or tested on patients.</li>
+        </ul>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Project</p>
+            <h2>Group 3</h2>
+          </div>
+        </div>
+        <div class="callout-grid">
+          <div class="callout">
+            <h3>Team</h3>
+            <p>Awais Khan · M Hassaan Adil</p>
+            <p class="muted">Course project: Medical Knowledge Graph and Symptom-Based Reasoning Assistant.</p>
+          </div>
+          <div class="callout">
+            <h3>Technology</h3>
+            <p>Python · FastAPI · RDFLib · RDF/Turtle · HTML · CSS · JavaScript · Cytoscape.js · pytest</p>
+            <p class="muted">Runs locally with no paid services, API keys or external AI model.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Medical Knowledge Graph &amp; Symptom-Based Reasoning Assistant</strong>
+        <p>Group 3 · Awais Khan · M Hassaan Adil</p>
+      </div>
+      <div>
+        <p class="footer-warning">
+          Educational prototype. Not a diagnostic tool and not a substitute for professional
+          medical advice.
+        </p>
+        <p class="muted">
+          Knowledge base compiled from public NHS, WHO and MedlinePlus pages. Access dates are
+          recorded per source.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="vendor/cytoscape.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
